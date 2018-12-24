@@ -1,7 +1,14 @@
 ### Tool stack
 * Cluster managers: Docker Swarm, Apache Mesos, Google Borg
 * Package manger: Kubernetes Helm
-* All-in-one cluster = Minikube (runs a single node k8s cluster)
+* All-in-one cluster = Minikube (runs a single node k8s cluster) .
+
+```bash
+%delete configuration certificates and profiles
+# rm -rf ~/.minkube
+# minkube ip
+
+```
 
 ### Architecture
 - one or more master nodes and one or more worker nodes
@@ -94,6 +101,45 @@ ServiceType:
 - Service discovery (done at runtime)
    * ENV variables
    * DNS : my-svc.my-namespace.svc.cluster.local
+
+
+### Chapter10:  Liveness and Readiness Probes.
+
+- kubelet controls the health of the app inside the Pod's containers using liveness and readiness probe (in case of application deadlock or memory pressure)
+- Liveness probes (restart policy):
+  * command
+```yml
+
+livenessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 3
+      periodSeconds: 5
+```
+  * HTTP request
+```yml
+livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+        httpHeaders:
+        - name: X-Custom-Header
+          value: Awesome
+      initialDelaySeconds: 3
+      periodSeconds: 3
+```
+  * TCP liveness Probe
+```yml
+livenessProbe:
+      tcpSocket:
+        port: 8080
+      initialDelaySeconds: 15
+      periodSeconds: 20
+```
+- Readiness probe (receive traffic policy from k8s services, meaning that app service is ready):
+
 ----------------------------------------------------
 
 ### Kubernetes CLI:
@@ -103,11 +149,17 @@ $ kubectl get namespaces ( two default Namespaces: kube-system and default - obj
 $ kubectl  config get-contexts
 $ kubectl cluster-info
 $ kubectl get nodes
-$ kubectl get pods
+$ kubectl get pods (list all pods in the given Namespace)
+$ kubectl describe pod pod_name (view pod's configuration)
+$ kubectl get pods -l k8s-app=webserver (list pods based on labels, webserver is app/deployment name)
+$ kubectl delete deployments webserver
+$ kubectl create -f webserver.yaml (create deployment and pass a file as object specification)
 $ kubectl run hello-minikube 
-$ kubectl get deployments
+$ kubectl get deployments (list the Deployments, ReplicaSets, and Pods)
+$ kubectl get replicasets (list all the ReplicaSets in the given Namespace)
+$ kubectl get svc (list all services)
 $ kubectl config view
-$ kubectl get services (  Service can be exposed by type in ServiceSpec--type NodePort, Cluster IP, LoadBalancer
+$ kubectl get services (Service can be exposed by type in ServiceSpec--type NodePort, Cluster IP, LoadBalancer
 ```
 
 
