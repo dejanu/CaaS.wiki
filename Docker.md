@@ -1,5 +1,7 @@
 ### Containers
 
+[glossary](https://docs.docker.com/glossary/)
+
 * Linux Namespaces = ensures that each process sees its own personal view of the system (files, processes, network interfaces, hostname)
 * Linux Control Groups (cgroups) = limits the amount of resources the process can consume (CPU, memory)
 * Container = isolated running process
