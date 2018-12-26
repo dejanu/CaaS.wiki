@@ -1,0 +1,68 @@
+### Containers
+
+* Linux Namespaces = ensures that each process sees its own personal view of the system (files, processes, network interfaces, hostname)
+* Linux Control Groups (cgroups) = limits the amount of resources the process can consume (CPU, memory)
+* Container = isolated running process
+* Image = binary that includes all of the requirements for running a singe docker container
+
+### Commands
+
+* docker pull IMAGE:TAG
+```bash
+# docker pull dejanualex/pythonwebapp:part2
+```
+
+* docker run IMAGE:TAG (pull and run image)   
+  * pull image and open bash inside container
+```# docker run --name test -it IMAGE bash```
+  * pull image and overwrite entry-point
+```#docker run -it --entrypoint /bin/bash IMAGE```  
+  * pull image and inject environment variable
+```#docker run -e "SPRING_PROFILES_ACTIVE=dev" -e "ibs.redirectUri=www.example.com"  IMAGE```  
+  * pull image and run the container in background 
+```#docker run --detach --name jan --publish 127.0.0.1:6379:6379 redis```
+
+* docker start CONTAINER (start a stopped container)
+```# docker start -ai CONTAINER```   
+
+-a = attach to STDIN, STDOUT and/or STDERR
+
+-t = allocate a pseudo-tty
+
+-d = detach 
+
+-w = specify working directory 
+
+-i = keep STDIN open even if not attached 
+
+* docker exec CONTAINER command (run a command in a running container)
+```bash
+#docker exec -it CONTAINER 
+#docker exec -d -w /temp ubuntu_bash touch my_file.sh
+#docker exec CONTAINER cat /etc/hostname (/bin/echo 'Hello world')
+```
+
+1. **Bind-mount** vs **volume**
+
+* Bind-mount = file/dir from host referenced by full path on host machine, bind-mount can be modified by any process besides Docker. The advantage is that the if the file/dir doesn't exist on host, docker engine will create it on the host.
+
+```bash
+# docker run -p 80:8080 -v /opt/jenkins_data:/var/jenkins_home jenkins
+# docker run -p 80:8080 -v $PWD:/var/jenkins_home jenkins
+# docker run --mount type=bind,source=/opt/jenkins_data,target=/var/jenkins_home jenkins
+```
+
+* Volume = the host filesystem also stores volumes, but the difference is that Docker completely manages them and stores them in docker's storage directory on host machine
+```bash
+# docker run --mount type=volume,source=/opt/jenkins_data,target=/var/jenkins_home jenkins
+```
+```bash
+$ docker run -d \
+  -it \
+  --name devtest \
+  --mount type=bind,source="$(pwd)"/target,target=/app \
+  nginx:latest
+```
+
+
+
