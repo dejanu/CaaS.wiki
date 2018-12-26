@@ -53,11 +53,6 @@
 # docker run -p 80:8080 -v $PWD:/var/jenkins_home jenkins
 # docker run --mount type=bind,source=/opt/jenkins_data,target=/var/jenkins_home jenkins
 ```
-
-* Volume = the host filesystem also stores volumes, but the difference is that Docker completely manages them and stores them in docker's storage directory on host machine
-```bash
-# docker run --mount type=volume,source=/opt/jenkins_data,target=/var/jenkins_home jenkins
-```
 ```bash
 $ docker run -d \
   -it \
@@ -66,5 +61,16 @@ $ docker run -d \
   nginx:latest
 ```
 
+* Volume = the host filesystem also stores volumes, but the difference is that Docker completely manages them and stores them in docker's storage directory on host machine
 
+```bash
+# docker run --mount type=volume,source=/opt/jenkins_data,target=/var/jenkins_home jenkins
+```
+
+
+- on MAC docker runs inside xhyve virtual machine, so /var/lib/docker/volumes doesn’t even exist on the host, you can use the magic screen command to get a shell in the VM, if you need to access your mounted volume, you create a container that is mounted to the volume you need, basically share volume between containers"
+```bash
+# docker run --name eminesu -v test:/test -it alpine /bin/sh
+# docker run --name blaga -v test:/test -it alpine /bin/sh
+```
 
