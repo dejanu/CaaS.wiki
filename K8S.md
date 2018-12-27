@@ -90,7 +90,7 @@ ServiceType:
 
 - ClusterIP (default one, the service is available only internal)
 - NodePort (ClusterIP + a port from range 30000- 32767, makes service available for external)
-- LoadBalancer
+- LoadBalancer (we need to have the support from the underlying infrastructure)
 - ExternalIP
 - ExternalName
 
@@ -186,7 +186,16 @@ livenessProbe:
   - from YAML configuration file
 - We inject the env variable inside the Pod while creating the Deployment
 - Secret: each object data must be encoded using base64. If we want to have a configuration file for our Secret, we must first get the base64 encoding for our password: `$ echo mysqlpassword | base64` and in data field of secret config file with but the encoded password: bXlzcWxwYXNzd29yZAo=
-- We can have secrets inside the Pod from env variables and from mounted volume
+- We can have secrets inside the Pod from env variables and from mounted volume  
+
+### Chapter14: Ingress " a collection of rules that allow inbound connection to reach the cluster Services"  
+
+- allows us to decouple the routing rules from the app -> update the app without worrying about the external access
+- Ingress controller - app which watches the Master's Node API server for changes in Ingress resources
+- to allow inbound connection to reach cluster Service, Ingress configure Layer 7Http and provides: TLS, Name-based (blue.example.com)  virtual hosting, Path-based routing, Fan Out rules (example.com/blue)
+- with Ingress, the users don't connect directly to a Service, instead they reach the Ingress endpoint and the request is forwarded to the respective Service
+
+
 ----------------------------------------------------
 
 ### Kubernetes CLI:
