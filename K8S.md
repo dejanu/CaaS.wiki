@@ -1,7 +1,10 @@
 ### Tool stack
 * Cluster managers: Docker Swarm, Apache Mesos, Google Borg
-* Package manger: Kubernetes Helm
+* Package manger: Kubernetes Helm  (analogous to yum and apt) for Kubernetes, which can install/update/delete those Charts in the Kubernetes cluster
+* Chart = Bundle of manifests like Deployments, Services, VolumeClaims, Ingress.
 * All-in-one cluster = Minikube (runs a single node k8s cluster) .
+* Monitoring solutions = Heapster (for event-data) and Prometheus (for resource usage)
+* Logging solutions = fluentd (open source data collector)
 
 ```bash
 %delete configuration certificates and profiles
