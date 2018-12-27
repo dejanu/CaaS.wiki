@@ -2,11 +2,12 @@
 
 [glossary](https://docs.docker.com/glossary/)
 
-* Linux Namespaces = ensures that each process sees its own personal view of the system (files, processes, network interfaces, hostname)
+* Linux Namespaces = ensures that each process sees its own personal view of the system (files, PID processes, network interfaces, hostname)
 * Linux Control Groups (cgroups) = limits the amount of resources the process can consume (CPU, memory)
 * Container = isolated running process
 * Image = binary that includes all of the requirements for running a singe docker container
-
+**The container it's using its own PID Linux namespace and has a completely isolated process tree from the host os and his own filesystem **
+`ps aux' from host shows only the container process and 'ps aux' from container show all the processes running inside the container
 ### Commands
 
 * docker pull IMAGE:TAG
@@ -39,7 +40,7 @@
 
 * docker exec CONTAINER command (run a command in a running container)
 ```bash
-#docker exec -it CONTAINER 
+#docker exec -it alpine /bin/sh 
 #docker exec -d -w /temp ubuntu_bash touch my_file.sh
 #docker exec CONTAINER cat /etc/hostname (/bin/echo 'Hello world')
 ```
