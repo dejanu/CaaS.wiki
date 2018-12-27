@@ -173,7 +173,20 @@ livenessProbe:
 | Plugin Supervisor | Process that governs the lifecycle of a Plugin, MAY be the CO.                                                        |
 | Workload          | The atomic unit of "work" scheduled by a CO. This MAY be a container or a collection of containers.                   |
 
+- While defining the Pod, we **can** give a logical name to a port in a Deployment
+- We can change the port number while forwarding the requests from a Service to the connected Pods   
 
+
+### Chapter13:  ComfigMaps and Secrets
+
+- While deploying an app, we may need to pass runtime parameters like configuration details, passwords etc. 
+- ConfigMaps = allows to decouple the configuration details from the container image, we can pass config details as key-value pairs, which can be later consumed by Pods or controllers
+- We can create ConfigMaps from:
+  - literal values: `$ kubectl create configmap my-config --from-literal=key1=value1 --from-literal=key2=value2`
+  - from YAML configuration file
+- We inject the env variable inside the Pod while creating the Deployment
+- Secret: each object data must be encoded using base64. If we want to have a configuration file for our Secret, we must first get the base64 encoding for our password: `$ echo mysqlpassword | base64` and in data field of secret config file with but the encoded password: bXlzcWxwYXNzd29yZAo=
+- We can have secrets inside the Pod from env variables and from mounted volume
 ----------------------------------------------------
 
 ### Kubernetes CLI:
