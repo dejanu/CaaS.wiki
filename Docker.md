@@ -74,4 +74,18 @@ $ docker run -d \
 # docker run --name eminesu -v test:/test -it alpine /bin/sh
 # docker run --name blaga -v test:/test -it alpine /bin/sh
 ```
+### Docker Hub (registry):  
+
+- public/private service for hosting docker repositories aka registry
+- registry = collection of repositories
+- repository = collection of different image versions (versioned by tags)
+- image = sort-of git repo 
+- Docker Hub allows to push image if image repository name == Docker Hub ID  
+```bash
+# docker build -t kubia .
+# docker tag dejanualex/kubia
+```
+
+
+
 
