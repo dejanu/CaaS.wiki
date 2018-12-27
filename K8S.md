@@ -148,13 +148,32 @@ livenessProbe:
 - Volume is attached to a Pod and it's shared among the containers of that Pod and has the _same life span as the Pod_  
 
 - Volume Type = decides the properties if the directory which is mounted inside a Pod:
- * emptyDir: if the Pod dies the content of emptyDir is deleted forever
- * hostPath: share directory between host and Pod, if the Pod dies the content of the volume is still available on the host
- * secret: pass passwords to Pods
- * persistentVolumeClaim: API resource type used to consume Volumes
- * PersistentVolume: API resource type for users and admins in order to manage Volumes storage
+  - emptyDir: if the Pod dies the content of emptyDir is deleted forever
+  - hostPath: share directory between host and Pod, if the Pod dies the content of the volume is still available on the host
+  - secret: pass passwords to Pods
+  - persistentVolumeClaim: API resource type used to consume Volumes aka a request for storage by a user
+  - PersistentVolume: API resource type for users and admins in order to manage Volumes storage
 
-- To manage volume use PersistentVolume API and to consume volume(storage) use PersistentVolumeClaim API 
+- A user requests storage resource (based on size, access mode) using PersistentVolume . Once a suitable PersistentVolume is found it's bound to a PersistentVolumeClaim then the resource can be used in a Pod.
+
+- To manage volume use PersistentVolume API and to consume volume(storage) use PersistentVolumeClaim API   
+
+## CSI (Container Storage Interface) standard for different orchestrators 
+
+| Term              | Definition                                       |
+|-------------------|--------------------------------------------------|
+| Volume            | A unit of storage that will be made available inside of a CO-managed container, via the CSI.                          |
+| Block Volume      | A volume that will appear as a block device inside the container.                                                     |
+| Mounted Volume    | A volume that will be mounted using the specified file system and appear as a directory inside the container.         |
+| CO                | Container Orchestration system, communicates with Plugins using CSI service RPCs.                                     |
+| SP                | Storage Provider, the vendor of a CSI plugin implementation.                                                          |
+| RPC               | [Remote Procedure Call](https://en.wikipedia.org/wiki/Remote_procedure_call).                                         |
+| Node              | A host where the user workload will be running, uniquely identifiable from the perspective of a Plugin by a node ID. |
+| Plugin            | Aka “plugin implementation”, a gRPC endpoint that implements the CSI Services.                                        |
+| Plugin Supervisor | Process that governs the lifecycle of a Plugin, MAY be the CO.                                                        |
+| Workload          | The atomic unit of "work" scheduled by a CO. This MAY be a container or a collection of containers.                   |
+
+
 ----------------------------------------------------
 
 ### Kubernetes CLI:
