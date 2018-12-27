@@ -28,7 +28,7 @@
 
 Each request to API Server, goes through 3 stages:
 
-*Authentification = log in user
+*Authentication = log in user
 
 *Authorization = authorize API requests
 
@@ -88,7 +88,7 @@ Service discovery at runtime via:
 
 ServiceType:
 
-- ClusterIP (default one)
+- ClusterIP (default one, the service is available only internal)
 - NodePort (ClusterIP + a port from range 30000- 32767, makes service available for external)
 - LoadBalancer
 - ExternalIP
