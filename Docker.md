@@ -5,8 +5,8 @@
 * Linux Namespaces = ensures that each process sees its own personal view of the system (files, PID processes, network interfaces, hostname)
 * Linux Control Groups (cgroups) = limits the amount of resources the process can consume (CPU, memory)
 * Container = isolated running process
-* Image = binary that includes all of the requirements for running a singe docker container
-**The container it's using its own PID Linux namespace and has a completely isolated process tree from the host os and his own filesystem **
+* Image = binary that includes all of the requirements for running a singe docker container  
+* **The container it's using its own PID Linux namespace and has a completely isolated process tree from the host os and his own filesystem**   
 `ps aux' from host shows only the container process and 'ps aux' from container show all the processes running inside the container
 ### Commands
 
