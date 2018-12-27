@@ -138,8 +138,23 @@ livenessProbe:
       initialDelaySeconds: 15
       periodSeconds: 20
 ```
-- Readiness probe (receive traffic policy from k8s services, meaning that app service is ready):
+- Readiness probe (receive traffic policy from k8s services, meaning that app service is ready):  
 
+
+### Chapter11:  PersistentVolume and PersistentVolumeClaim  
+
+- Pods are ephemeral resulting that all data stored inside a container us deleted if the container crashes.
+- Volume = directory backed by a storage medium (storage medium and content are determined by Volume Type).  A directory which is mounted inside a Pod is backed by the underlying Volume Type.  
+- Volume is attached to a Pod and it's shared among the containers of that Pod and has the _same life span as the Pod_  
+
+- Volume Type = decides the properties if the directory which is mounted inside a Pod:
+ * emptyDir: if the Pod dies the content of emptyDir is deleted forever
+ * hostPath: share directory between host and Pod, if the Pod dies the content of the volume is still available on the host
+ * secret: pass passwords to Pods
+ * persistentVolumeClaim: API resource type used to consume Volumes
+ * PersistentVolume: API resource type for users and admins in order to manage Volumes storage
+
+- To manage volume use PersistentVolume API and to consume volume(storage) use PersistentVolumeClaim API 
 ----------------------------------------------------
 
 ### Kubernetes CLI:
