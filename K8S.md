@@ -180,7 +180,7 @@ livenessProbe:
 - We can change the port number while forwarding the requests from a Service to the connected Pods   
 
 
-### Chapter13:  ComfigMaps and Secrets
+### Chapter13:  ConfigMaps and Secrets
 
 - While deploying an app, we may need to pass runtime parameters like configuration details, passwords etc. 
 - ConfigMaps = allows to decouple the configuration details from the container image, we can pass config details as key-value pairs, which can be later consumed by Pods or controllers
@@ -205,7 +205,7 @@ livenessProbe:
 
 ```bash
 $ kubectl get namespaces ( two default Namespaces: kube-system and default - objects of any other Namespace besides the ones created by K8S system)
-$ kubectl  config get-contexts
+$ kubectl config get-contexts
 $ kubectl cluster-info
 $ kubectl get nodes
 $ kubectl get pods (list all pods in the given Namespace)
@@ -219,6 +219,7 @@ $ kubectl get replicasets (list all the ReplicaSets in the given Namespace)
 $ kubectl get svc (list all services)
 $ kubectl config view
 $ kubectl get services (Service can be exposed by type in ServiceSpec--type NodePort, Cluster IP, LoadBalancer
+$ kubectl run first-deployment --image=katacoda/docker-http-server --port=80
 ```
 
 
