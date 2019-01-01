@@ -5,6 +5,7 @@
 * All-in-one cluster = Minikube (runs a single node k8s cluster) .
 * Monitoring solutions = Heapster (for event-data) and Prometheus (for resource usage)
 * Logging solutions = fluentd (open source data collector)
+* CNI (Container Network Interface) = flannel, CNI defines how the different nodes and their workloads should communicate
 
 ```bash
 %delete configuration certificates and profiles
