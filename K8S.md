@@ -91,11 +91,11 @@ Service discovery at runtime via:
 
 ServiceType:
 
-- ClusterIP (default one, the service is available only internal)
-- NodePort (ClusterIP + a port from range 30000- 32767, makes service available for external)
-- LoadBalancer (we need to have the support from the underlying infrastructure)
-- ExternalIP
-- ExternalName
+  - ClusterIP (default one, the service is available only internal)
+  - NodePort (ClusterIP + dynamically assigns a port from range 30000- 32767, makes service available for external) `kubectl expose deployment first-deployment --port=80 --type=NodePort`
+  - LoadBalancer (we need to have the support from the underlying infrastructure)
+  - ExternalIP
+  - ExternalName
 
 
 
