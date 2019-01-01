@@ -50,7 +50,7 @@ _Object Types_:
 1. Controller: Deployment, ReplicaSets:
    * ReplicationController = is a part of the master controller manager, that manages the no of PODS. Only equality-based selectors
     * ReplicaSet(next-gen) = support equality-based and set based selectors
-    * Deployment = is a part of the master controller manager, declarative update to Pods and ReplicaSets for rolling update fashion
+    * Deployment = is a part of the master controller manager, declarative update to Pods and ReplicaSets for rolling update fashion . The run command creates a deployment based on the parameters specified, such as the image or replicas. This deployment is issued to the K8s master which launches the Pods and containers required. `kubectl run deplymentName --image=katacoda/docker-http-server:latest --replicas=1`
 
 2. Namespace = provides a way to divide cluster resources (partition cluster in sub-clusters)
 
