@@ -70,11 +70,9 @@ _Object Types_:
 
 ### Chapter9: Services
 
-Service = k8s obj that logically groups pods and a policy to access them (using labels and selectors app == frontend)
-
-provide:
+Service = k8s obj that logically groups pods and a policy to access them (using labels and selectors app == frontend) provide:
 - common access points to the pods from external.
-- load balancing for pods by selecting the pods for forwarding trafic
+- load balancing for pods by selecting the pods for forwarding traffic
 
 
 Pods are ephemeral, they don't have self-healing mechanism, the controller creates new pods.  
@@ -98,8 +96,8 @@ Service discovery at runtime via:
 ServiceType:
 
   - ClusterIP (default one, the service is available only internal)
-  - NodePort (ClusterIP + dynamically assigns a port from range 30000- 32767, makes service available for external) `kubectl expose deployment first-deployment --port=80 --type=NodePort`
-  - LoadBalancer (we need to have the support from the underlying infrastructure)
+  - NodePort (ClusterIP + dynamically assigns a static port from range 30000- 32767, makes service available for external) `kubectl expose deployment first-deployment --port=80 --type=NodePort`
+  - LoadBalancer (exposes the service externally, we need to have the support from the underlying infrastructure)
   - ExternalIP
   - ExternalName
 
