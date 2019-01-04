@@ -97,7 +97,7 @@ ServiceType:
 
   - ClusterIP (default one, the service is available only internal)
   - NodePort (ClusterIP + dynamically assigns a static port from range 30000- 32767, makes service available for external) `kubectl expose deployment first-deployment --port=80 --type=NodePort`
-  - LoadBalancer (exposes the service externally, we need to have the support from the underlying infrastructure)
+  - LoadBalancer (ClusterIP + exposes the service externally, load balancer is configured automatically with the support from the underlying infrastructure  )
   - ExternalIP
   - ExternalName
 
