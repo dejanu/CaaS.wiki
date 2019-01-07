@@ -85,7 +85,15 @@ $ docker run -d \
 # docker build -t kubia .
 # docker tag dejanualex/kubia
 ```
+### Remove Docket
 
-
+- ubuntu
+```bash
+sudo apt-get purge docker-ce
+sudo rm -rf /var/lib/docker
+sudo rm -rf /etc/docker
+sudo apt-get purge -y docker-engine docker docker.io docker-ce  
+sudo apt-get autoremove -y --purge docker-engine docker docker.io docker-ce 
+```
 
 
