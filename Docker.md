@@ -110,7 +110,7 @@ sudo apt-get autoremove -y --purge docker-engine docker docker.io docker-ce
 ```
 ### Docker machine and Docker compose
 
-* Docker machine =  tool that lets you install Docker Engine on Virtual Hosts and then manage the hosts using `docker-machine` commands
+* Docker machine =  tool that lets you install Docker Engine on Virtual Hosts and then manage the hosts using `docker-machine` commands, you can use Machine to create Docker hosts 
 * Docker compose = tool for running multi-container Docker applications, you can use YAML file to configure and define  your application services. Docker compose can be installed via `pip install docker-compose`
 
 
