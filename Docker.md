@@ -7,7 +7,7 @@
 * Container = isolated running process
 * Image = binary that includes all of the requirements for running a singe docker container  
 * **The container it's using its own PID Linux namespace and has a completely isolated process tree from the host os and his own filesystem**   
-`ps aux' from host shows only the container process and 'ps aux' from container show all the processes running inside the container
+`ps aux` from host shows only the container process and 'ps aux' from container show all the processes running inside the container
 
 ## Docker Engine and Docker Daemon
 
