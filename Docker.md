@@ -8,6 +8,19 @@
 * Image = binary that includes all of the requirements for running a singe docker container  
 * **The container it's using its own PID Linux namespace and has a completely isolated process tree from the host os and his own filesystem**   
 `ps aux' from host shows only the container process and 'ps aux' from container show all the processes running inside the container
+
+## Docker Engine and Docker Daemon
+
+![docker daemon](https://qph.fs.quoracdn.net/main-qimg-87fa823db9f7a121c09951d314a9995d)  
+
+* Docker engine is a client application that builds and executes containers using Docker components
+* REST API communication mean between Docker engine and Docker Daemon
+* Docker Daemon is a server which listens for REST API requests coming from Docker engine and then interacts with the OS, you can used `dockerd` command to start and manipulate docker daemon. 
+* ** So dockerd is a server, as a daemon**
+
+
+
+
 ### Commands
 
 * docker pull IMAGE:TAG
@@ -85,7 +98,7 @@ $ docker run -d \
 # docker build -t kubia .
 # docker tag dejanualex/kubia
 ```
-### Remove Docket
+### Remove Docker
 
 - ubuntu
 ```bash
@@ -95,5 +108,9 @@ sudo rm -rf /etc/docker
 sudo apt-get purge -y docker-engine docker docker.io docker-ce  
 sudo apt-get autoremove -y --purge docker-engine docker docker.io docker-ce 
 ```
+### Docker machine and Docker compose
+
+* Docker machine =  tool that lets you install Docker Engine on Virtual Hosts and then manage the hosts using `docker-machine` commands
+* Docker compose = tool for running multi-container Docker applications, you can use YAML file to configure and define  your application services. Docker compose can be installed via `pip install docker-compose`
 
 
