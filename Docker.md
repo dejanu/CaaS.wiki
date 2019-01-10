@@ -1,4 +1,4 @@
-### Containers
+## Containers
 
 [glossary](https://docs.docker.com/glossary/)
 
@@ -19,7 +19,10 @@
 * **So dockerd is a server, as a daemon**   
 `sudo usermod -a -G docker $USER`
 
+* The default configuration file for the docker daemon is located in `/lib/systemd/system/docker.service`, while custom configuration can be placed in `/etc/systemd/system/docker.service` or in `/etc/systemd/system/docker.service.d/` folder, 
+which overrides the default.
 
+https://docs.docker.com/v1.10/engine/admin/systemd/
 
 ### Commands
 
