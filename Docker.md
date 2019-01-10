@@ -16,8 +16,8 @@
 * Docker engine is a client application that builds and executes containers using Docker components
 * REST API communication mean between Docker engine and Docker Daemon
 * Docker Daemon is a server which listens for REST API requests coming from Docker engine and then interacts with the OS, you can used `dockerd` command to start and manipulate docker daemon. 
-* ** So dockerd is a server, as a daemon**
-
+* **So dockerd is a server, as a daemon**   
+`sudo usermod -a -G docker $USER`
 
 
 
@@ -106,7 +106,7 @@ sudo apt-get purge docker-ce
 sudo rm -rf /var/lib/docker
 sudo rm -rf /etc/docker
 sudo apt-get purge -y docker-engine docker docker.io docker-ce  
-sudo apt-get autoremove -y --purge docker-engine docker docker.io docker-ce 
+sudo apt-get remove docker docker-engine docker.io containerd runc
 ```
 ### Docker machine and Docker compose
 
