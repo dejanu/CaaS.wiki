@@ -115,5 +115,16 @@ sudo apt-get remove docker docker-engine docker.io containerd runc
 
 * Docker machine =  tool that lets you install Docker Engine on Virtual Hosts and then manage the hosts using `docker-machine` commands, you can use Machine to create Docker hosts 
 * Docker compose = tool for running multi-container deockerized applications, you can use YAML file to configure and define  your application services. Docker compose can be installed via `pip install docker-compose`. Docker 
+```bash
+# verify docker-compose.yml
+$ docker-compose config 
+$ docker-compose -f ~/absolute/file_path
+$ docker-compose up
+$ docker-compose down
+$ docker-compose ps
+# scale a certain service to a number of instances
+$ docker-compose -d scale service_name=4
+```
+
 
 
