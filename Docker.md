@@ -111,6 +111,14 @@ sudo rm -rf /etc/docker
 sudo apt-get purge -y docker-engine docker docker.io docker-ce  
 sudo apt-get remove docker docker-engine docker.io containerd runc
 ```
+- Stop/Remove containers
+```bash
+//stop all container using their ids
+#docker stop $(docker ps -q) 
+//remove all stopped containers 
+#docker rm -f $(docker ps -aq -f  status=exited) 
+```
+
 ### Docker machine and Docker compose
 
 * Docker machine =  tool that lets you install Docker Engine on Virtual Hosts and then manage the hosts using `docker-machine` commands, you can use Machine to create Docker hosts 
