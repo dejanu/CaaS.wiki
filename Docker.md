@@ -9,13 +9,16 @@
 * **The container it's using its own PID Linux namespace and has a completely isolated process tree from the host os and his own filesystem**   
 `ps aux` from host shows only the container process and 'ps aux' from container show all the processes running inside the container
 
-## Docker Engine and Docker Daemon
+## Architecture
 
 ![docker daemon](https://qph.fs.quoracdn.net/main-qimg-87fa823db9f7a121c09951d314a9995d)  
 
-* Docker engine is a client application that builds and executes containers using Docker components
+* Docker engine = client application that builds and executes containers using Docker components
 * REST API communication mean between Docker engine and Docker Daemon
-* Docker Daemon is a server which listens for REST API requests coming from Docker engine and then interacts with the OS, you can used `dockerd` command to start and manipulate docker daemon. 
+* Docker Daemon = server which listens for REST API requests coming from Docker engine and then interacts with the OS, you can used `dockerd` command to start and manipulate docker daemon.   
+
+In a Red Hat Enterprise Linux environment, the daemon is represented by a **systemd unit** called **docker.service**
+
 * **So dockerd is a server, as a daemon**   
 `sudo usermod -a -G docker $USER`
 
