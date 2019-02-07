@@ -134,5 +134,12 @@ $ docker-compose ps
 $ docker-compose -d scale service_name=4
 ```
 
+**CleaUP**
+```
+#stop all containers using their id
+$ docker stop $(docker ps -q)  
 
+# remove all stopped containers
+$ docker rm -f $(docker ps -aq -f  status=exited) 
+```
 
