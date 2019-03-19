@@ -14,9 +14,10 @@
 
 ```bash
 %delete configuration certificates and profiles
-# rm -rf ~/.minkube
-# minkube ip
-
+$ rm -rf ~/.minikube
+%  get IP address of your cluster
+$ minikube ip
+$ minikube start 
 ```
 
 ### Architecture
