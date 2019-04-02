@@ -97,6 +97,15 @@ $ docker run -d \
 # docker run --name eminesu -v test:/test -it alpine /bin/sh
 # docker run --name blaga -v test:/test -it alpine /bin/sh
 ```
+
+2. **Copy-Contents to/from container**
+
+Copy a file from host to container:  
+
+`$ docker cp foo.txt 72ca2488b353:/foo.txt` . 
+
+Copy a file from Docker container to host:
+`$ docker cp 72ca2488b353:/foo.txt foo.txt`
 ### Docker Hub (registry):  
 
 - public/private service for hosting docker repositories aka registry
