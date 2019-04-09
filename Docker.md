@@ -63,7 +63,8 @@ https://docs.docker.com/v1.10/engine/admin/systemd/
 
 * docker exec CONTAINER command (run a command in a running container)
 ```bash
-#docker exec -it alpine /bin/sh 
+#docker exec -it container_name /bin/sh 
+#docker exec -id container_name /bin/bash
 #docker exec -d -w /temp ubuntu_bash touch my_file.sh
 #docker exec CONTAINER cat /etc/hostname (/bin/echo 'Hello world')
 ```
