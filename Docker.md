@@ -61,9 +61,9 @@ https://docs.docker.com/v1.10/engine/admin/systemd/
 
 -i = keep STDIN open even if not attached 
 
-* docker exec CONTAINER command (run a command in a running container)
+* docker exec CONTAINER command (run a command in a running container) always go for root u s
 ```bash
-#docker exec -it container_name /bin/sh 
+#docker exec -itu 0 container_name /bin/sh 
 #docker exec -id container_name /bin/bash
 #docker exec -d -w /temp ubuntu_bash touch my_file.sh
 #docker exec CONTAINER cat /etc/hostname (/bin/echo 'Hello world')
@@ -115,8 +115,9 @@ Copy a file from Docker container to host:
 - image = sort-of git repo 
 - Docker Hub allows to push image if image repository name == Docker Hub ID  
 ```bash
-# docker build -t kubia .
-# docker tag dejanualex/kubia
+# docker build -t username/image_name:tag_name .
+# docker tag SOURCE_IMAGE[:TAG] TARGET_IMAGE[:TAG] 
+$ docker tag dejanualex/kubia
 ```
 ### Remove Docker
 
