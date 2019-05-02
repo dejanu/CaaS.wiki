@@ -21,6 +21,8 @@
 * REST API communication mean between Docker engine and Docker Daemon
 * Docker Daemon = server which listens for REST API requests coming from Docker engine and then interacts with the OS, you can used `dockerd` command to start and manipulate docker daemon.   
 
+**Dockerd** is the persistent process that manages containers. Docker uses different binaries for the daemon and client. To run the daemon you type dockerd.   
+
 In a Red Hat Enterprise Linux environment, the daemon is represented by a **systemd unit** called **docker.service**
 
 * **So dockerd is a server, as a daemon**   
