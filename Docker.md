@@ -63,7 +63,8 @@ https://docs.docker.com/v1.10/engine/admin/systemd/
 
 -w = specify working directory 
 
--i = keep STDIN open even if not attached 
+-i = keep STDIN open even if not attached   
+-p = publish first one is the HOST port, and the second is the CONTAINER port.
 
 * docker exec CONTAINER command (run a command in a running container) always go for root u s
 ```bash
