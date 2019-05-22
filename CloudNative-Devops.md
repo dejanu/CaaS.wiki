@@ -31,6 +31,7 @@ Pod Template:
 `kubectl port-forward deploy/demo 9999:888` enable port forwarding in order to `curl http://localhost:9999/`   
 
 `kubectl get pods --selector app=demo` 
+`kubectl scale --replicas=0 deployment/demo` scale down
 
 
 #Chapter4 - k8s objects Service,Deployment,ReplicaSet,Pod
