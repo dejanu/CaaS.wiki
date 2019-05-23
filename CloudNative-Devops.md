@@ -34,7 +34,9 @@ Pod Template:
 `kubectl scale --replicas=0 deployment/demo` scale down . 
 
 Enforce desired state maintain by the controller, can be seen if we try to delete a pod, and the controller will just raise a new pod:  
-`kubectl delete pods --selector app=demo` . 
+`kubectl delete pods --selector app=demo` .   
+`kubectl delete all --selector app=demo` #clean up
+
 
 
 #Chapter4 - k8s objects Service,Deployment,ReplicaSet,Pod
