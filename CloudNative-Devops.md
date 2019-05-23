@@ -48,26 +48,31 @@ Enforce desired state maintain by the controller, can be seen if we try to delet
 
 3. ReplicaSet = manages number of replicas
 
+`kubectl apply -f deployment.yml` declarative approach (opposite to kubectl create imperative approach) which creates a deployment with 3 nginx PODS . 
+
 ```
-apiVersion: extensions/v1beta1
-    kind: Deployment
+controllers/nginx-deployment.yaml 
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: nginx
+  template:
     metadata:
-      name: demo
       labels:
-        app: demo
+        app: nginx
     spec:
-      replicas: 1
-      selector:
-        matchLabels:
-          app: demo
-      template:
-        metadata:
-          labels:
-            app: demo
-        spec:
-          containers:
-            - name: demo
-              image: cloudnatived/demo:hello
-              ports:
-              - containerPort: 8888
+      containers:
+      - name: nginx
+        image: nginx:1.7.9
+        ports:
+        - containerPort: 80
+
 ```
