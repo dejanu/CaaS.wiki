@@ -30,8 +30,11 @@ Pod Template:
 
 `kubectl port-forward deploy/demo 9999:888` enable port forwarding in order to `curl http://localhost:9999/`   
 
-`kubectl get pods --selector app=demo` 
-`kubectl scale --replicas=0 deployment/demo` scale down
+`kubectl get pods --selector app=demo`   
+`kubectl scale --replicas=0 deployment/demo` scale down . 
+
+Enforce desired state maintain by the controller, can be seen if we try to delete a pod, and the controller will just raise a new pod:  
+`kubectl delete pods --selector app=demo` . 
 
 
 #Chapter4 - k8s objects Service,Deployment,ReplicaSet,Pod
