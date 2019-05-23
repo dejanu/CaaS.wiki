@@ -39,7 +39,7 @@ Enforce desired state maintain by the controller, can be seen if we try to delet
 
 
 
-#Chapter4 - k8s objects Service,Deployment,ReplicaSet,Pod
+### Chapter4 - k8s objects Service,Deployment,ReplicaSet,Pod
 
 
 1. Deployment object = Is a declaration of the desired state of the app (image name, number of replicas, ports). One or more PODs form a deployment. 
@@ -47,3 +47,27 @@ Enforce desired state maintain by the controller, can be seen if we try to delet
 2. Controller object = ensures that real cluster state == desired state
 
 3. ReplicaSet = manages number of replicas
+
+```
+apiVersion: extensions/v1beta1
+    kind: Deployment
+    metadata:
+      name: demo
+      labels:
+        app: demo
+    spec:
+      replicas: 1
+      selector:
+        matchLabels:
+          app: demo
+      template:
+        metadata:
+          labels:
+            app: demo
+        spec:
+          containers:
+            - name: demo
+              image: cloudnatived/demo:hello
+              ports:
+              - containerPort: 8888
+```
