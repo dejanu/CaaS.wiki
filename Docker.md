@@ -179,8 +179,10 @@ $ docker rm -f $(docker ps -aq -f  status=exited)
 
 ### Network  
 
+##Default bridge network
+
 - By default containers connect to the default **bridge network**, whose gateway is 172.17.0.1
-- `ifconfig` seesit as **docker0**
+- `ifconfig` sees it as **docker0**
 
 `$ docker network ls`  
 ```
@@ -190,8 +192,11 @@ NETWORK ID          NAME                DRIVER              SCOPE
 7092879f2cc8        none                null                local
 ```
 - create 2 containers:
-`$docker run -dit --name alpine1 alpine ash` ash=alpine shell dit=detach interactive terminal  
-`$docker run -dit --name alpine2 alpine ash` ash=alpine shell dit=detach interactive terminal    
+```
+#ash=alpine shell dit=detach interactive terminal
+$docker run -dit --name alpine1 alpine ash   
+$docker run -dit --name alpine2 alpine ash
+```  
 
 `$ docker network inspect bridge` will give us the output
 ```
@@ -229,4 +234,15 @@ NETWORK ID          NAME                DRIVER              SCOPE
 ```
 
 -Check ping from alpine1 to alpine2:
-`$ docker container attach alpine1` and from container `# ping 127.17.0.3` will work .
+`$ docker container attach alpine1` and from container `# ping 127.17.0.3` will work .  
+
+##User defined bridge network  
+
+- Create network: `$ docker network create --driver bridge alpine-net`  
+- Attach containers to it: 
+```
+$ docker run -dit --name alpine1 --network alpine-net alpine ash
+$ docker run -dit --name alpine2 --network alpine-net alpine ash
+```
+- Due to service discovery enabled by [embedded DNS server](https://docs.docker.com/v17.09/engine/userguide/networking/configure-dns/), it is possible to `#ping alpine2` from alpine1 container.
+
