@@ -49,10 +49,9 @@ Enforce desired state maintain by the controller, can be seen if we try to delet
 
 3. ReplicaSet = manages number of replicas
 
-`kubectl apply -f deployment.yml` declarative approach (opposite to kubectl create imperative approach) which creates a deployment with 3 nginx PODS . 
+`kubectl apply -f deployment.yml` declarative approach (opposite to kubectl create imperative approach) which creates a deployment with 3 nginx PODS , where deployment.yml is:
 
 ```
-controllers/nginx-deployment.yaml 
 
 apiVersion: apps/v1
 kind: Deployment
@@ -76,4 +75,21 @@ spec:
         ports:
         - containerPort: 80
 
+```
+
+Or for dejanuale/gohello `kubect create -f gohello.yml` where gohello.yml is:
+```yml
+--- 
+apiVersion: v1
+kind: Pod
+metadata: 
+  labels: 
+    app: myapp
+    type: api
+  name: myapp-pod
+spec: 
+  containers: 
+    - 
+      image: dejanualex/gohello
+      name: gohello
 ```
