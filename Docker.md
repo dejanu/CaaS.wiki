@@ -166,3 +166,58 @@ $ docker stop $(docker ps -q)
 $ docker rm -f $(docker ps -aq -f  status=exited) 
 ```
 
+
+***
+
+### Network  
+
+- By default containers connect to the default **bridge network**, whose gateway is 172.17.0.1
+
+`$ docker network ls`  
+```
+NETWORK ID          NAME                DRIVER              SCOPE
+17e324f45964        bridge              bridge              local
+6ed54d316334        host                host                local
+7092879f2cc8        none                null                local
+```
+- create 2 containers:
+`$docker run -dit --name alpine1 alpine ash` ash=alpine shell dit=detach interactive terminal  
+`$docker run -dit --name alpine2 alpine ash` ash=alpine shell dit=detach interactive terminal    
+
+`$ docker network inspect bridge` will give us the output
+```
+    {
+        "Name": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.17.0.0/16",
+                    "Gateway": "172.17.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Containers": {
+            "602dbf1edc81813304b6cf0a647e65333dc6fe6ee6ed572dc0f686a3307c6a2c": {
+                "Name": "alpine2",
+                "EndpointID": "03b6aafb7ca4d7e531e292901b43719c0e34cc7eef565b38a6bf84acf50f38cd",
+                "MacAddress": "02:42:ac:11:00:03",
+                "IPv4Address": "172.17.0.3/16",
+                "IPv6Address": ""
+            },
+            "da33b7aa74b0bf3bda3ebd502d404320ca112a268aafe05b4851d1e3312ed168": {
+                "Name": "alpine1",
+                "EndpointID": "46c044a645d6afc42ddd7857d19e9dcfb89ad790afb5c239a35ac0af5e8a5bc5",
+                "MacAddress": "02:42:ac:11:00:02",
+                "IPv4Address": "172.17.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+```
+
+-Check ping from alpine1 to alpine2:
+`$ docker container attach alpine1` and from container `# ping 127.17.0.3` will work .
