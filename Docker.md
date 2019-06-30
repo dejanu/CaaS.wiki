@@ -11,7 +11,7 @@
 * Container = segregated user-space environments for running applications isolated from other applications sharing the same host OS
 * Image = read-only templates that contain a runtime environment that includes application libraries and applications  
 * **The container it's using its own PID Linux namespace and has a completely isolated process tree from the host os and his own filesystem**   
-`ps aux` from host shows only the container process and 'ps aux' from container show all the processes running inside the container
+`ps aux` from host shows only the container process and 'ps aux' from container show all the processes running inside the container, if you want to see the processes running inside the container:`docker container top CONTAINER [ps OPTIONS]`
 
 ## Architecture
 
