@@ -28,7 +28,7 @@ Pod Template:
   Volumes:        <none>
 ```
 
-`kubectl port-forward deploy/demo 9999:888` enable port forwarding in order to `curl http://localhost:9999/`   
+`kubectl port-forward deploy/demo 9999:888` enables port forwarding in order to `curl http://localhost:9999/`   
 
 `kubectl get pods --selector app=demo`   
 `kubectl scale --replicas=0 deployment/demo` scale down . 
