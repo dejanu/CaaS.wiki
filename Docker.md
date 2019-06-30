@@ -180,6 +180,7 @@ $ docker rm -f $(docker ps -aq -f  status=exited)
 ### Network  
 
 - By default containers connect to the default **bridge network**, whose gateway is 172.17.0.1
+- `ifconfig` seesit as **docker0**
 
 `$ docker network ls`  
 ```
