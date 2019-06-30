@@ -44,7 +44,15 @@ https://docs.docker.com/v1.10/engine/admin/systemd/
 
 * docker run IMAGE:TAG (pull and run image)   
   * pull image and open bash inside container
-```# docker run --name test -it IMAGE bash```
+```# docker run --name test -it IMAGE bash```  
+
+  * pull image and attach tty and run in bacground
+```# docker run -name alpine1 -dit alpine ash```
+
+  * go in the container
+```# docker attach alpine1```
+  * detach from container without stopping it: **CTR+pq**
+
   * pull image and overwrite entry-point
 ```#docker run -it --entrypoint /bin/bash IMAGE```  
   * pull image and inject environment variable
@@ -66,7 +74,7 @@ https://docs.docker.com/v1.10/engine/admin/systemd/
 -i = keep STDIN open even if not attached   
 -p = publish first one is the HOST port, and the second is the CONTAINER port.
 
-* docker exec CONTAINER command (run a command in a running container) always go for root u s
+* docker exec CONTAINER command (run a command in a running container) always go for root
 ```bash
 #docker exec -itu 0 container_name /bin/sh 
 #docker exec -id container_name /bin/bash
