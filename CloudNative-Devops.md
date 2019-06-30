@@ -1,6 +1,7 @@
 ### Chapter2
 
-`kubectl run demo --image=dejanualex/gohello --port=9999 --labels app=demo` create deployment named demo . 
+`kubectl run demo --image=dejanualex/gohello --port=9999 --labels app=demo` create deployment named demo or
+`kubectl run alex --image=dejanualex/gohello`
 
 `kubectl get deployments` see all active deployments in your current Namespace . 
 
