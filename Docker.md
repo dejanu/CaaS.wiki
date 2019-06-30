@@ -177,9 +177,9 @@ $ docker rm -f $(docker ps -aq -f  status=exited)
 
 ***
 
-### Network  
+### [Networking](https://docs.docker.com/network/) 
 
-##Default bridge network
+## Default bridge network (private internal network)
 
 - By default containers connect to the default **bridge network**, whose gateway is 172.17.0.1
 - `ifconfig` sees it as **docker0**
@@ -188,7 +188,7 @@ $ docker rm -f $(docker ps -aq -f  status=exited)
 ```
 NETWORK ID          NAME                DRIVER              SCOPE
 17e324f45964        bridge              bridge              local
-6ed54d316334        host                host                local
+6ed54d316334        host                host                takes out any isolation between container and host
 7092879f2cc8        none                null                local
 ```
 - create 2 containers:
@@ -236,7 +236,7 @@ $docker run -dit --name alpine2 alpine ash
 -Check ping from alpine1 to alpine2:
 `$ docker container attach alpine1` and from container `# ping 127.17.0.3` will work .  
 
-##User defined bridge network  
+## User defined bridge network  
 
 - Create network: `$ docker network create --driver bridge alpine-net`  
 - Attach containers to it: 
@@ -246,3 +246,7 @@ $ docker run -dit --name alpine2 --network alpine-net alpine ash
 ```
 - Due to service discovery enabled by [embedded DNS server](https://docs.docker.com/v17.09/engine/userguide/networking/configure-dns/), it is possible to `#ping alpine2` from alpine1 container.
 
+## Overlay network (distributed network among multiple Docker daemon hosts spanning on multiple nodes)
+
+- Create network `$ docker network create --driver overlay --subnet 10.0.9.0/24 my-overlay-network`  
+- Attach container `$ docker service create --replicas 2 --network my-overlay-network nginx`
