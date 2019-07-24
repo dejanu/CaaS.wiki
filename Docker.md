@@ -38,7 +38,7 @@ In a Red Hat Enterprise Linux environment, the daemon is represented by a **syst
 * The default configuration file for the docker daemon is located in `/lib/systemd/system/docker.service`, while custom configuration can be placed in `/etc/systemd/system/docker.service` or in `/etc/systemd/system/docker.service.d/` folder, 
 which overrides the default.
 
-https://docs.docker.com/v1.10/engine/admin/systemd/
+https://github.com/moby/moby/blob/master/contrib/init/systemd/docker.service
 
 ### Commands
 
