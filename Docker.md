@@ -255,3 +255,8 @@ $ docker run -dit --name alpine2 --network alpine-net alpine ash
 
 - Create network `$ docker network create --driver overlay --subnet 10.0.9.0/24 my-overlay-network`  
 - Attach container `$ docker service create --replicas 2 --network my-overlay-network nginx`
+
+
+## Inspect docker image
+
+`$ docker history <image_name>` vs `$ dive` tool https://github.com/wagoodman/dive
