@@ -2,6 +2,9 @@
 
 [glossary](https://docs.docker.com/glossary/)
 
+https://padgeblog.com/2014/12/02/containers-dont-really-boot/. 
+
+
 * Linux Namespaces = Kernel can place specific system resources inside a namespace, and ensures that processes that are members of that namespace can see resources like : _files, Process Id list, network interfaces, mount points, hostname__ Each container is added to a specific set of namespaces, which are only used by that container.
 
 * Linux Control Groups (cgroups) = limits the amount of resources the process can consume (CPU, memory). Control groups partition sets of processes and their children into groups in order to manage and limit the resources they consume. Control groups place restrictions on the amount of system resources the processes belonging to a specific container might use. This keeps one container from using too many resources on the container host.
