@@ -9,6 +9,8 @@ https://padgeblog.com/2014/12/02/containers-dont-really-boot/.
 
 * Linux Control Groups (cgroups) = limits the amount of resources the process can consume (CPU, memory). Control groups partition sets of processes and their children into groups in order to manage and limit the resources they consume. Control groups place restrictions on the amount of system resources the processes belonging to a specific container might use. This keeps one container from using too many resources on the container host.
 
+* Union Filesystem (UFS) = union filesystem which allows multiple filesystem to be overlaid and to be presented as a single filesystem.
+
 * SELinux = mandatory access control system that is used to protect containers from each other and to protect the container host from its own running containers. Standard SELinux type enforcement is used to protect the host system from running containers. Container processes run as a confined SELinux type that has limited access to host system resources. In addition, sVirt uses SELinux Multi-Category Security (MCS) to protect containers from each other. Each container's processes are placed in a unique category to isolate them from each other.   
 * Container runtime = SW that manage images and executes containers on a node (e.g: runC, containerd - used by docker, rkt, CRI-O)
 
