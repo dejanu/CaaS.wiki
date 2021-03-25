@@ -157,6 +157,8 @@ gcloud source repos create sample-app
 **Deploy https://github.com/GoogleCloudPlatform/golang-samples/tree/master/appengine/go11x/helloworld to app Engine**
 ```bash
 gcloud components install app-engine-go
+
+# need app.yml which will define the runtime: go115
 gcloud app deploy
 
 # launch browser
