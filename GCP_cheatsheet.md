@@ -98,6 +98,7 @@ kubectl create deployment hello-server --image=gcr.io/google-samples/hello-app:1
 
 **Create service**
 ```bash
+# provide public IP and in order to access nodes from external 
 kubectl expose deployment hello-node --type="LoadBalancer" --port=8080
 
 ```
