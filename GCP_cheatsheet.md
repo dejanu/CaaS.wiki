@@ -88,7 +88,7 @@ gcloud container clusters list
 gcloud container clusters get-credentials [CLUSTER-NAME]
 ```
 
-**Create deployment object for deploying stateless applications**
+**Create deployment object IMPERATIVE for deploying stateless applications**
 ```bash
 kubectl create deployment hello-node \
     --image=gcr.io/PROJECT_ID/IMAGE_NAME:TAG
@@ -103,7 +103,7 @@ kubectl expose deployment hello-node --type="LoadBalancer" --port=8080
 
 ```
 
-**Create deployment and service imperative**
+**Create deployment and service DECLARATIVE**
 ```bash
 kubectl create -f deployment.yaml
 kubectl create -f service.yaml
