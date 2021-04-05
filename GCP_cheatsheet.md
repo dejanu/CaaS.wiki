@@ -154,7 +154,7 @@ gcloud source repos create sample-app
 
 ***
 
-## App Engine 
+## App Engine (PaaS)
 
 ```bash
 # App Engine standard environment is based on container instances (preconfigured with one of several available runtimes Java 7, Java 8, Python 2.7, Go and PHP)) running on Google's infrastructure.
