@@ -42,7 +42,7 @@ gcloud services enable texttospeech.googleapis.com
 # create compute instances Linux (Debian,Ubuntu, Suse, Red Hat, CoreOS) and Windows Server, on Google infrastructure
 gcloud compute instances create <VN_NAME> --machine-type n1-standard-2 --zone us-central1-c
 gcloud compute instances create gcelab2 --machine-type n1-standard-2 --zone $ZONE
-gcloud compute instances create lamp-1-vm --machine-type n1-standard-2 --zone=us-central1-a
+gcloud compute instances create lamp-1-vm --machine-type n1-standard-2 --zone=us-central1-a --tags="Allow HTTP traffic"
 ```
 
 **create VM's with startup script**
