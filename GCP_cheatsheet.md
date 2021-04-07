@@ -151,8 +151,6 @@ git pull [your-repository]
 gcloud source repos create sample-app
 ```
 
-## Compute Engine (PaaS)
-
 ***
 
 ## App Engine (PaaS)
