@@ -190,7 +190,7 @@ env_variables:
 
 ## Cloud Functions (FaaS)
 
-# index.js cloud function
+**index.js cloud function**
 ```js
 /**
 * Background Cloud Function to be triggered by Pub/Sub.
@@ -209,7 +209,7 @@ console.log(`My Cloud Function: ${name}`);
 };
 ```
 
-# Create storage bucket and deploy function to bucket
+**Create storage bucket and deploy function to bucket**
 ```bash
 gsutil mb -p [PROJECT_ID] gs://[BUCKET_NAME]
 
