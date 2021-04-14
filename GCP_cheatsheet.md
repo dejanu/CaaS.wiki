@@ -64,6 +64,8 @@ gcloud compute instances create www1 \
 gcloud compute ssh <VM_NAME> --zone us-central1-c
 ```
 
+- A managed instance group uses an instance template to create a group of identical instances
+
 ***
 
 ## GKE (K8s Engine)
