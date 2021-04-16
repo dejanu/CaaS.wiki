@@ -228,3 +228,35 @@ gcloud functions describe helloWorld
 DATA=$(printf 'Hello World!'|base64) && gcloud functions call helloWorld --data '{"data":"'$DATA'"}'
 gcloud functions logs read helloWorld
 ```
+============================================================================================================================================================================================================================================================================================
+SETUP AND CONFIGURE CLOUD ENVIRONMENTS
+
+```bash
+
+# Create VPC griffin-dev-vpc with 2 subnets griffin-dev-wp and griffin-dev-mgmt
+
+gcloud compute networks create griffin-dev-vpc --subnet-mode=custom
+gcloud compute networks subnets create griffin-dev-wp --network=griffin-dev-vpc --range=192.168.16.0/20
+gcloud compute networks subnets create griffin-dev-mgmt --network=griffin-dev-vpc --range=192.168.32.0/20
+
+
+# Create a bastion host (jump server) basically a VM 2 NICs one griffin-dev-mgmt and the other connected to griffin-prod-mgmt
+
+gcloud compute instances create bastion-vm --machine-type=n1-standard-1 --subnet=griffin-dev-mgmt
+
+# griffin-dev-vpc/griffin-prod-mgmt firewall rule for tcp 22 for SSH
+gcloud compute --project=$PROJECT_ID firewall-rules create griffin-prod --direction=INGRESS --priority=1000 --network=griffin-prod-vpc --action=ALLOW --rules=tcp:22 --source-ranges=0.0.0.0/0
+
+gcloud compute --project=$PROJECT_ID firewall-rules create griffin-dev --direction=INGRESS --priority=1000 --network=griffin-dev-vpc --action=ALLOW --rules=tcp:22 --source-ranges=0.0.0.0/0
+
+# Connect to the created griffin-dev-db SQL instance
+gcloud sql connect griffin-dev-db --user=root
+
+# Create a 2 node cluster (n1-standard-4) called griffin-dev, in the griffin-dev-wp subnet, and in zone us-east1-b:
+
+gcloud container clusters create griffin-dev --num-nodes=2 --machine-type=n1-standard-1 --zone=us-east1-b --network=griffin-dev-vpc --subnetwork=griffin-dev-wp
+
+
+# Copy all files from gs://cloud-training/gsp321/wp-k8s
+gsutil cp -r gs://cloud-training/gsp321/wp-k8s .
+```
