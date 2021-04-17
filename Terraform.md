@@ -5,6 +5,14 @@
 - **Initialize**: `terraform init` in project directory to download pluging 
 - **Plan and apply**: `terraform plan` to verify creation process and the `terraform apply` to create resources
 
+***
+
+The `init` command must be called:
+
+On any new environment that configures a backend
+On any change of the backend configuration (including type of backend)
+On removing backend configuration completely
+***
 
 ### Configuration files
 
