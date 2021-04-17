@@ -17,7 +17,8 @@ gcloud config set project <my-project>
 **Get project id**
 ```bash
 export PROJECT_ID=$(gcloud config get-value core/project)
-export PROJECT=$(gcloud info --format='value(config.project)')
+export PROJECT_ID=$(gcloud info --format='value(config.project)')
+export PROOJECT_ID=$(gcloud config list --format 'value(core.project)')
 ```
 
 **Get/Set compute zone/region**
