@@ -6,7 +6,7 @@
 
 ***
 
-**Cloud Build ** is a service that executes your builds on Google Cloud infrastructure. By default, Cloud Build does not have sufficient permissions to deploy applications to App Engine, Cloud Run, or Cloud Functions services.
+**Cloud Build** is a service that executes your builds on Google Cloud infrastructure. By default, Cloud Build does not have sufficient permissions to deploy applications to App Engine, Cloud Run, or Cloud Functions services.
 
 ***
 
