@@ -121,8 +121,15 @@ gcloud deployment-manager deployments delete <DEPLOYMENT_NAME> --delete-policy=D
 **Restart deployment**
 ```bash
 kubectl rollout restart deployment/<DEPLOYMENT_NAME>
+
+#interactive rollout
+kubectl edit deployments/<DEPLOYMENT_NAME>
 ```
 
+**Scale deployment (replicasets)**
+```
+kubectl scale --current-replicas=1 --replicas=3 deployment/<DEPLOYMENT_NAME>
+```
 **Get external IP, nodes, pods**
 ```bash
 
@@ -131,9 +138,14 @@ kubectl get pods
 kubectl get svc
 kubectl get replicasets
 kubectl get deployments
+# repica set
+kubectl get rs
 
 # check pod running images:
 kubectl get pods -o=jsonpath='{range .items[*]}{"\n"}{.metadata.name}{":\t"}{range .spec.containers[*]}{.image}{", "}{end}{end}' |sort
+
+# create k8s namespace
+kubectl create ns <NAMESPACE>
 
 ```
 
