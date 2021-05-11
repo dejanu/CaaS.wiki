@@ -5,33 +5,34 @@ x509 certificate signed by unknown authorithy
 
 #add insecure registries
 /etc/docker/daemon.json
-
+```json
 
 {
   "insecure-registries" : [" open.docker.ing.net"]
 }
+```
 --------------------------
 
 -  Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running? =>
 ===>Unit docker.socket not found (even if systemctl restart docker)
 USING systemd to control docker daemon
-
+```bash
 $ systemctl status docker
 $ journalctl -xe
 
 
 
-modify
+#modify
 $ systemctl edit docker.service
 (Modifies /etc/systemd/system/docker.service)
 
-reload unit files
+#reload unit files
 $ systemctl edit docker.service
 $ service docker start
 
-restart docker daemon
+#restart docker daemon
 $ systemctl daemon-reload
-
+```
 ------------------------
 GET Docker Metrics for Prometheus
 The command below will update the systemd configuration used to start Docker to set the flags when the daemon starts and then restarts Docker.
