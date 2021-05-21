@@ -268,3 +268,4 @@ $ docker run -dit --name alpine2 --network alpine-net alpine ash
 ## Inspect docker image
 
 `$ docker history <image_name>` vs `$ dive` tool https://github.com/wagoodman/dive
+
