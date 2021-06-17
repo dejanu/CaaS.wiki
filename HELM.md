@@ -6,3 +6,4 @@
   * https://bitnami.com/ (VMWare)
 
 - Kustomize (patch k8s obj) `kubectl kustomize .`  vs HELM (package manager)
+- HELM2 (using **Tiller** pod inside k8s) vs HELM3 which communicates directly with K8s API server (ditch **Tiller** approach)
