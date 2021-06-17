@@ -5,3 +5,4 @@
   * https://artifacthub.io/
   * https://bitnami.com/ (VMWare)
 
+- Kustomize (patch k8s obj) `kubectl kustomize .`  vs HELM (package manager)
