@@ -28,5 +28,6 @@ helm --pull --untart
 
 #render templates
 helm install --dry-run <> <>
-```
+
 helm repo add bitnami https://charts.bitnami.com/bitnami
+```
