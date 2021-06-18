@@ -23,6 +23,12 @@ https://padgeblog.com/2014/12/02/containers-dont-really-boot/.
 * **The container it's using its own PID Linux namespace and has a completely isolated process tree from the host os and his own filesystem**   
 `ps aux` from host shows only the container process and 'ps aux' from container show all the processes running inside the container, if you want to see the processes running inside the container:`docker container top CONTAINER [ps OPTIONS]`
 
+* Docker registry and repos:
+```bash
+  - An image is a combination of a JSON manifest and individual layer files
+  - Images are stored in collections, known as a repository,
+  - A registry instance may contain several repositories
+```
 ## Architecture
 
 ![docker daemon](https://qph.fs.quoracdn.net/main-qimg-87fa823db9f7a121c09951d314a9995d)  
@@ -163,7 +169,7 @@ sudo apt-get remove docker docker-engine docker.io containerd runc
 ### Docker machine and Docker compose
 
 * Docker machine =  tool that lets you install Docker Engine on Virtual Hosts and then manage the hosts using `docker-machine` commands, you can use Machine to create Docker hosts 
-* Docker compose = tool for running multi-container deockerized applications, you can use YAML file to configure and define  your application services. Docker compose can be installed via `pip install docker-compose`. Docker 
+* Docker compose = tool for running multi-container dockerized applications, you can use YAML file to configure and define  your application services. Docker compose can be installed via `pip install docker-compose`. Docker 
 ```bash
 # verify docker-compose.yml
 $ docker-compose config 
