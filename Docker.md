@@ -275,3 +275,46 @@ $ docker run -dit --name alpine2 --network alpine-net alpine ash
 
 `$ docker history <image_name>` vs `$ dive` tool https://github.com/wagoodman/dive
 
+## Build Docker from sources
+
+
+https://oyvindsk.com/writing/docker-build-from-source
+
+```bash
+# build-essential package for gcc and make
+sudo apt update && sudo apt upgrade
+apt-get install build-essential
+
+# clone git
+apt install git
+git clone https://github.com/docker/docker.git
+
+# install docker
+ curl -fsSL https://get.docker.com -o get-docker.sh
+ sudo sh get-docker.sh
+
+# install go
+wget -c https://dl.google.com/go/go1.14.2.linux-amd64.tar.gz -O - | sudo tar -xz -C /usr/local
+
+
+# install dependecies
+apt install pkg-config
+apt-get install libdevmapper-dev
+apt install libpcap-dev
+
+
+# build targets
+sudo make install
+
+# create 10 containers
+for i in {1..10}; do docker run -d alpine ping dejanu.github.io; done
+
+# get names
+docker ps --format '{{ .Names }}'
+
+#stop all containers using their id
+$ docker stop $(docker ps -q)  
+
+# remove all stopped containers
+$ docker rm -f $(docker ps -aq -f  status=exited) 
+```
