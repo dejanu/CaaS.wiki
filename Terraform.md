@@ -12,7 +12,9 @@
 
 terraform init # initialize a working directory containing the Terraform configuration files.
 
-terraform apply # apply the changes required to reach the desired state of the configuration
+terraform apply # apply the changes required to reach the desired state of the configuration.
+
+terraform plan # present you the difference between reality at a given time and config you intend to apply.
 ```
 
 The `init` command must be called:
