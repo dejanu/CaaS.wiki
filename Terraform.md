@@ -1,16 +1,24 @@
-### A simple workflow for deployment of resources (any piece of infrastructure VM, security group, network interface) will follow the steps:
+### A simple workflow for the deployment of resources (any piece of infrastructure VM, security group, network interface) will follow the steps:
 
 - **Scope**: Confirm what resources need to be created for a given project
-- **Author**: Create the configuration file in HashiCorp Configuration Language based on scoped parmeters
-- **Initialize**: `terraform init` in project directory to download pluging 
+- **Author**: Create the configuration file in HashiCorp Configuration Language based on scoped parameters
+- **Initialize**: `terraform init` in the project directory to download plugins 
 - **Plan and apply**: `terraform plan` to verify creation process and the `terraform apply` to create resources
 
 ***
+### Cmds
+
+```bash
+
+terraform init # initialize a working directory containing the Terraform configuration files.
+
+terraform apply # apply the changes required to reach the desired state of the configuration
+```
 
 The `init` command must be called:
 
 On any new environment that configures a backend
-On any change of the backend configuration (including type of backend)
+On any change of the backend configuration (including the type of backend)
 On removing backend configuration completely
 ***
 
