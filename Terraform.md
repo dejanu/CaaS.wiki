@@ -6,7 +6,7 @@
 - **Plan and apply**: `terraform plan` to verify creation process and the `terraform apply` to create resources
 
 ***
-### Cmds
+### Commands
 
 ```bash
 
@@ -17,9 +17,9 @@ terraform apply # apply the changes required to reach the desired state of the c
 
 The `init` command must be called:
 
-On any new environment that configures a backend
-On any change of the backend configuration (including the type of backend)
-On removing backend configuration completely
+* On any new environment that configures a backend
+* On any change of the backend configuration (including the type of backend)
+* On removing backend configuration completely
 ***
 
 ### Configuration files
