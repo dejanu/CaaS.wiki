@@ -32,8 +32,3 @@ RabbitMQ management plugin provides an HTTP-based API for the management and mon
 # Node restart is not required after plugin activation
 rabbitmq-plugins enable rabbitmq_management
 ```
-
-# Synergy stuff
-If you have created the silver bullet dashboard which could be applied to any Synergy cluster, then we could also add it so that it comes natively with Synergy?
-
-"4.20 Custom or third party dashboards for Grafana" in the OPM
