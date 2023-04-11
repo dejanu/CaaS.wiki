@@ -1,16 +1,27 @@
 ## K8S
- Enforce the desired state management, by which I mean that we can feed the cluster services of a specific configuration, and it will be up to the cluster services to go out and run that configuration in the infrastructure.
+
+Enforce the desired state management, by which I mean that we can feed the cluster services of a specific configuration, and it will be up to the cluster services to go out and run that configuration in the infrastructure.
+
+Orchestration is managed through a series of CONTROLLERS aka. Watch-Loops. 
+CONTROLLERS interrogate K8S API.
 
 ![k8s architecture](https://cdn-images-1.medium.com/max/800/1*FSWh9wJLuVuKcXQB97xiJA.png)
 
-### Tool stack
-* Cluster managers: Docker Swarm, Apache Mesos, Google Borg
-* Package manger: Kubernetes Helm  (analogous to yum and apt) for Kubernetes, which can install/update/delete those Charts in the Kubernetes cluster
-* Chart = Bundle of manifests like Deployments, Services, VolumeClaims, Ingress.
-* All-in-one cluster = Minikube (runs a single node k8s cluster) .
-* Monitoring solutions = Heapster (for event-data) and Prometheus (for resource usage)
-* Logging solutions = fluentd (open source data collector)
-* CNI (Container Network Interface) = flannel, CNI defines how the different nodes and their workloads should communicate
+
+### Cluster managers: 
+- Docker Swarm, 
+- Apache Mesos (Marathon is the framework that lets you orchestrate containers)
+- Nomad (from HashiCorps)
+- Rancher
+- Google Borg (which became k8s after being donated to CNCF)
+
+
+### CNI (Container Network Interface) 
+**CNI defines how the different nodes and their workloads should communicate aka POD NETWORKS**
+- Flannel (without security)
+- Weave
+- Calico
+- Cilium (eBPF)
 
 ```bash
 %delete configuration certificates and profiles
