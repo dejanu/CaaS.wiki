@@ -37,12 +37,13 @@ $ systemctl daemon-reload
 GET Docker Metrics for Prometheus
 The command below will update the systemd configuration used to start Docker to set the flags when the daemon starts and then restarts Docker.
 
+```bash
 echo '{ "metrics-addr" : "127.0.0.1:9323", "experimental" : true }' > /etc/docker/daemon.json
 systemctl restart docker
-
+```
 --------------------------DIGEST
 sha256 digest  while Tags are mutable digest aren't and prevent race condition
-
+```bash
 #view how an image was build
 docker history imageID
 
@@ -60,7 +61,7 @@ docker push open.docker.ing.net/cbportal-xsso:stable
 
 docker cp CONTAINER:SRC_PATH DEST_PATH|-
 
-
+```
 
 -------------------------------------------------
 
