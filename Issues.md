@@ -1,5 +1,7 @@
 Docker Issues
 
+- https://phoenixnap.com/kb/cannot-connect-to-the-docker-daemon-error
+
 - docker private ing registry
 x509 certificate signed by unknown authorithy
 
