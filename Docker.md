@@ -320,6 +320,7 @@ docker image prune -a
 
 * Links:
 
-[glossary](https://docs.docker.com/glossary/)
-
-https://padgeblog.com/2014/12/02/containers-dont-really-boot/. 
+https://docs.docker.com/glossary/
+https://kodekloud.com/blog/kubernetes-removed-docker-what-happens-now/
+https://kodekloud.com/blog/docker-vs-containerd/
+https://www.docker.com/blog/demystifying-open-container-initiative-oci-specifications/
