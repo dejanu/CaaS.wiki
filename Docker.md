@@ -312,7 +312,10 @@ docker ps --format '{{ .Names }}'
 $ docker stop $(docker ps -q)  
 
 # remove all stopped containers
-$ docker rm -f $(docker ps -aq -f  status=exited) 
+$ docker rm -f $(docker ps -aq -f  status=exited)
+
+# remove unused images
+docker image prune -a
 ```
 
 * Links:
