@@ -321,6 +321,11 @@ docker image prune -a
 * Links:
 
 https://docs.docker.com/glossary/
+
 https://kodekloud.com/blog/kubernetes-removed-docker-what-happens-now/
+
 https://kodekloud.com/blog/docker-vs-containerd/
+
 https://www.docker.com/blog/demystifying-open-container-initiative-oci-specifications/
+
+https://developers.redhat.com/blog/2018/02/22/container-terminology-practical-introduction#containers_101
