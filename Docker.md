@@ -329,3 +329,6 @@ https://kodekloud.com/blog/docker-vs-containerd/
 https://www.docker.com/blog/demystifying-open-container-initiative-oci-specifications/
 
 https://developers.redhat.com/blog/2018/02/22/container-terminology-practical-introduction#containers_101
+
+https://www.techtarget.com/searchitoperations/tip/A-breakdown-of-container-runtimes-for-Kubernetes-and-Docke
+
