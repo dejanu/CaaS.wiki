@@ -1,9 +1,10 @@
 ## K8S
 
-Enforce the desired state management, by which I mean that we can feed the cluster services of a specific configuration, and it will be up to the cluster services to go out and run that configuration in the infrastructure.
+* Enforce the desired state management, by which I mean that we can feed the cluster services of a specific configuration, and it will be up to the cluster services to go out and run that configuration in the infrastructure.
 
-Orchestration is managed through a series of CONTROLLERS aka. Watch-Loops. 
-CONTROLLERS interrogate K8S API.
+* Orchestration is managed through a series of CONTROLLERS aka. **Watch-Loops**. CONTROLLERS interrogate K8S API.
+
+* Playground - (https://labs.play-with-k8s.com/)[https://labs.play-with-k8s.com/]
 
 ![k8s architecture](https://cdn-images-1.medium.com/max/800/1*FSWh9wJLuVuKcXQB97xiJA.png)
 
