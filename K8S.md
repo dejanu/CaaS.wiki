@@ -43,18 +43,19 @@ $ minikube start
 
 
 **Worker** - runs pods
-1. kubelet = process which receives request from API server to run containers and watch them on local nodes
-2. kuber-proxy = process that manages the networking rules, provide unique IP's to pods
+1. kubelet = process which receives requests from API server to run containers and watch them on local nodes
+2. kuber-proxy = process that manages the networking rules, provides unique IPs to pods
 3. container runtime = docker or even rkt  
 
 
-Each request to API Server, goes through 3 stages:
+Each request to API Server goes through 3 stages:
+- we provide an object definition via .yml which is converted by `kubectl` in a JSON payload and sent to the API server. We declare the K8S desired state using `SPEC` field and K8S system manages the `STATUS` field for objects, at any point in time the K8S Control Plane tries to match the object's desired state with the actual state (SPEC == STATUS field)
 
-*Authentication = log in user
+1. Authentication = log-in user
 
-*Authorization = authorize API requests
+2. Authorization = authorize API requests
 
-*Admission Control = Software modules that can modify or reject the requests based on some additional checks, like Quota
+3. Admission Control = Software modules that can modify or reject the requests based on some additional checks, like Quota
 
 
 ### Object Model: Service > Deployment > ReplicaSet > Pod
