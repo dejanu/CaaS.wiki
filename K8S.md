@@ -4,7 +4,7 @@
 
 * Orchestration is managed through a series of CONTROLLERS aka. **Watch-Loops**. CONTROLLERS interrogate K8S API.
 
-* Playground - (https://labs.play-with-k8s.com/)[https://labs.play-with-k8s.com/]
+* Playground: (https://labs.play-with-k8s.com/)[https://labs.play-with-k8s.com/]
 
 ![k8s architecture](https://cdn-images-1.medium.com/max/800/1*FSWh9wJLuVuKcXQB97xiJA.png)
 
