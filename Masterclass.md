@@ -15,10 +15,10 @@ docker run -itu 0 dejanualex/kubectl:1.0 sh
 
 > Controller: generic watch loop (running as a thread of the kube-controller-manager) that interrogates Kubernetes API
 > Operator: custom Controller
-```
-"A service is an operator ( running inside the kube-controller-manager) that listens to the endpoint operator to provide a persistent IP for Pods. Pods have ephemeral IP addresses chosen from a pool."
-````
-* Request flow:
+
+_"A service is an operator ( running inside the kube-controller-manager) that listens to the endpoint operator to provide a persistent IP for Pods. Pods have ephemeral IP addresses chosen from a pool."_
+
+## Request flow:
 
 > Each request to the API Server goes through 3 stages:
 
@@ -37,7 +37,7 @@ We provide an object definition via `.yml` which is converted by `kubectl` in a 
 - CloudFoundry
 
 
-### CNI (Container Network Interface) 
+### CNI (Container Network Interface):
 **CNI defines how the different nodes and their workloads should communicate aka POD NETWORKS**
 - Flannel (without security)
 - Weave
