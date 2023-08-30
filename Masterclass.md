@@ -17,7 +17,9 @@ docker run -itu 0 dejanualex/kubectl:1.0 sh
 > Operator: custom Controller
 
 _"A service is an operator ( running inside the kube-controller-manager) that listens to the endpoint operator to provide a persistent IP for Pods. Pods have ephemeral IP addresses chosen from a pool."_
-
+```bash
+Workload          | The atomic unit of "work" scheduled by a CO. This MAY be a container or a collection of containers. 
+```
 ## Request flow:
 
 > Each request to the API Server goes through 3 stages:
