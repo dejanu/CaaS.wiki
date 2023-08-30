@@ -18,3 +18,19 @@ docker run -itu 0 dejanualex/kubectl:1.0 sh
 ```
 "A service is an operator ( running inside the kube-controller-manager) that listens to the endpoint operator to provide a persistent IP for Pods. Pods have ephemeral IP addresses chosen from a pool."
 ````
+
+### Cluster managers: 
+- Docker Swarm, 
+- Apache Mesos (Marathon is the framework that lets you orchestrate containers)
+- Nomad (from HashiCorps)
+- Rancher
+- Google Borg (which became K8S after being donated to CNCF)
+- CloudFoundry
+
+
+### CNI (Container Network Interface) 
+**CNI defines how the different nodes and their workloads should communicate aka POD NETWORKS**
+- Flannel (without security)
+- Weave
+- Calico
+- Cilium (eBPF)
