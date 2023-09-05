@@ -47,11 +47,5 @@ We provide an object definition via `.yml` which is converted by `kubectl` in a 
 - Cilium (eBPF)
 
 
-# Setup with kubectl
-
-```bash
-# create a resource from a file or STDIN
-kubectl create -f FILENAME
-```
 
 
