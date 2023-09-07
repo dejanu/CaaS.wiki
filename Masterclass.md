@@ -1,5 +1,7 @@
 # Containers
 
+* Containers are the third computing model, after bare metal and virtual machines - and containers are here to stay. Unlike a VM, which provides hardware virtualization, a container provides operating-system-level virtualization by abstracting the "user space," not the entire operating system. The operating system-level architecture is being shared across containers. It's what makes containers so lightweight.
+
 * Understand container and container images:
 
 > Packaging stuff, Dockerfile:
