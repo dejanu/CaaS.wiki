@@ -118,7 +118,7 @@ $ docker run -d \
 ```
 
 
-- on MAC docker runs inside xhyve virtual machine, so /var/lib/docker/volumes doesn’t even exist on the host, you can use the magic screen command to get a shell in the VM, if you need to access your mounted volume, you create a container that is mounted to the volume you need, basically share volume between containers"
+- On MAC docker runs inside `xhyve` virtual machine, so /var/lib/docker/volumes don’t even exist on the host, you can use the magic screen command to get a shell in the VM if you need to access your mounted volume, you create a container that is mounted to the volume you need, basically share volume between containers"
 ```bash
 # docker run --name eminesu -v test:/test -it alpine /bin/sh
 # docker run --name blaga -v test:/test -it alpine /bin/sh
@@ -138,6 +138,7 @@ Copy a file from Docker container to host:
 - registry = collection of repositories
 - repository = collection of different image versions (versioned by tags)
 - image = sort-of git repo 
+Images are stored in collections, known as a repository
 - Docker Hub allows to push image if image repository name == Docker Hub ID  
 ```bash
 # docker build -t username/image_name:tag_name .
