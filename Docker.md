@@ -22,9 +22,12 @@
 * Docker registry and repos:
 ```bash
   - An image is a combination of a JSON manifest and individual layer files
-  - Images are stored in collections, known as a repository,
+  - Images are stored in collections, known as a repository
   - A registry instance may contain several repositories
-```
+  - A registry is a storage and content delivery system, holding named Docker images, available in different tagged versions. 
+``` 
+  - E.g.: [DockerHub](https://hub.docker.com/) is a hosted Registry. Documentation concerning deploying a registry [here](https://docs.docker.com/registry/deploying/)
+
 ## Architecture
 
 ![docker daemon](https://qph.fs.quoracdn.net/main-qimg-87fa823db9f7a121c09951d314a9995d)  
