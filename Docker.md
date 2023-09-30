@@ -52,49 +52,43 @@ https://github.com/moby/moby/blob/master/contrib/init/systemd/docker.service
 
 ### Commands
 
-* docker pull IMAGE:TAG
 ```bash
-# docker pull dejanualex/pythonwebapp:part2
-```
+# docker pull IMAGE:TAG
+docker pull IMAGE
 
-* docker run IMAGE:TAG (pull and run image)   
-  * pull image and open bash inside container
-```# docker run --name test -it IMAGE bash```  
+# docker run IMAGE:TAG
+docker run --name test -it IMAGE bash
 
-  * pull image and attach tty and run in bacground
-```# docker run -name alpine1 -dit alpine ash```
+# pull the image and attach tty and run it in the background
+docker run -name alpine1 -dit alpine sh
 
-  * go in the container
-```# docker attach alpine1```
-  * detach from container without stopping it: **CTR+pq**
+# detach from the container without stopping it: **CTR+pq**
 
-  * pull image and overwrite entry-point
-```#docker run -it --entrypoint /bin/bash IMAGE```  
-  * pull image and inject environment variable
-```#docker run -e "SPRING_PROFILES_ACTIVE=dev" -e "ibs.redirectUri=www.example.com"  IMAGE```  
-  * pull image and run the container in background 
-```#docker run --detach --name jan --publish 127.0.0.1:6379:6379 redis```
+# pull image and overwrite entry-point
+docker run -it --entrypoint /bin/bash IMAGE 
 
-* docker start CONTAINER (start a stopped container)
-```# docker start -ai CONTAINER```   
+# pull image and inject environment variable
+docker run -e "SPRING_PROFILES_ACTIVE=dev" -e "ibs.redirectUri=www.example.com"  IMAGE  
+
+# pull image and run the container in the background 
+docker run --detach --name jan --publish 127.0.0.1:6379:6379 redis
+
+# start CONTAINER (start a stopped container)
+docker start -ai CONTAINER  
 
 -a = attach to STDIN, STDOUT and/or STDERR
-
 -t = allocate a pseudo-tty
-
 -d = detach 
-
--w = specify working directory 
-
+-w = specify a working directory 
 -i = keep STDIN open even if not attached   
 -p = publish first one is the HOST port, and the second is the CONTAINER port.
 
-* docker exec CONTAINER command (run a command in a running container) always go for root
-```bash
-#docker exec -itu 0 container_name /bin/sh 
-#docker exec -id container_name /bin/bash
-#docker exec -d -w /temp ubuntu_bash touch my_file.sh
-#docker exec CONTAINER cat /etc/hostname (/bin/echo 'Hello world')
+# docker exec CONTAINER command (run a command in a running container) always go for root
+
+docker exec -itu 0 container_name /bin/sh 
+docker exec -id container_name /bin/bash
+docker exec -d -w /temp ubuntu_bash touch my_file.sh
+docker exec CONTAINER cat /etc/hostname (/bin/echo 'Hello world')
 ```
 
 1. **Bind-mount** vs **volume**
