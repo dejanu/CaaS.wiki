@@ -1,23 +1,3 @@
-## Containers
-
-
-* Linux Namespaces = Kernel can place specific system resources inside a namespace and ensures that processes that are members of that namespace can see resources like : _files, Process Id list, network interfaces, mount points, hostname__ Each container is added to a specific set of namespaces, which are only used by that container.
-
-* Linux Control Groups (cgroups) = limits the amount of resources the process can consume (CPU, memory). Control groups partition sets of processes and their children into groups in order to manage and limit the resources they consume. Control groups place restrictions on the amount of system resources the processes belonging to a specific container might use. This keeps one container from using too many resources on the container host.
-
-* Union Filesystem (UFS) = union filesystem which allows multiple filesystems to be overlaid and to be presented as a single filesystem.
-
-* SELinux = mandatory access control system that is used to protect containers from each other and to protect the container host from its own running containers. Standard SELinux type enforcement is used to protect the host system from running containers. Container processes run as a confined SELinux type that has limited access to host system resources. In addition, sVirt uses SELinux Multi-Category Security (MCS) to protect containers from each other. Each container's processes are placed in a unique category to isolate them from each other.   
-* Container runtime = SW that manage images and executes containers on a node (e.g: runC, containerd - used by docker, rkt, CRI-O)
-
-*LXC* (LinuX Containers) = is a SW virtualization at OS system-level method for running multiple isolated Linux containers.  
-*LXD* (system daemon written in GO) provides a REST-like CLI for user to control LXC containers. LXD needs LXC
-***
-
-* Container = segregated user-space environments for running applications isolated from other applications sharing the same host OS
-* Image = read-only templates that contain a runtime environment that includes application libraries and applications  
-* **The container it's using its own PID Linux namespace and has a completely isolated process tree from the host os and his own filesystem**   
-`ps aux` from host shows only the container process and 'ps aux' from container show all the processes running inside the container, if you want to see the processes running inside the container:`docker container top CONTAINER [ps OPTIONS]`
 
 * Docker registry and repos:
 ```bash
