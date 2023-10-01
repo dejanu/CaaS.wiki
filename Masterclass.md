@@ -12,9 +12,9 @@
 
 * [VServer](http://linux-vserver.org/Welcome_to_Linux-VServer.org) = separate the user-space environment into distinct units (Virtual Private Servers) in such a way that each VPS looks and feels like a real server to the processes contained within, as they run on the same kernel.
 
-* Linux Namespaces = Kernel can place specific system resources inside a namespace and ensures that processes that are members of that namespace can see resources like _files, Process Id list, network interfaces, mount points, hostname__ Each container is added to a specific set of namespaces, which are only used by that container.
+* Linux Namespaces = Kernel can place specific system resources inside a namespace and ensures that processes that are members of that namespace can see resources like: files, Process Id list, network interfaces, mount points, hostname. Each container is added to a specific set of namespaces, which are only used by that container.
 
-* Linux Control Groups (cgroups) = limits the amount of resources the process can consume (CPU, memory). Control groups partition sets of processes and their children into groups in order to manage and limit the resources they consume. Control groups place restrictions on the amount of system resources the processes belonging to a specific container might use. This keeps one container from using too many resources on the container host.
+* Linux Control Groups ([cgroups](https://man7.org/linux/man-pages/man7/cgroups.7.html)) = limits the amount of resources the process can consume (CPU, memory). Control groups partition sets of processes and their children into groups in order to manage and limit the resources they consume. Control groups place restrictions on the amount of system resources the processes belonging to a specific container might use. This keeps one container from using too many resources on the container host.
 
 * Union Filesystem (UFS) = union filesystem which allows multiple filesystems to be overlaid and to be presented as a single filesystem.
 
