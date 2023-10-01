@@ -8,8 +8,7 @@
 
 ## Understand containers:
 
-* `chroot` = **system call** was introduced during the development of [Version 7 Unix](https://en.wikipedia.org/wiki/Version_7_Unix) in 1979. chroot command changes the apparent root directory of the current process as well as its child processes, e.g. [here]
-(https://www.youtube.com/watch?v=ITgWN0oGlzk)
+* `chroot` = **system call** was introduced during the development of [Version 7 Unix](https://en.wikipedia.org/wiki/Version_7_Unix) in 1979. chroot command changes the apparent root directory of the current process as well as its child processes, tutorial [here](https://www.youtube.com/watch?v=ITgWN0oGlzk)
 
 * Linux Namespaces = Kernel can place specific system resources inside a namespace and ensures that processes that are members of that namespace can see resources like _files, Process Id list, network interfaces, mount points, hostname__ Each container is added to a specific set of namespaces, which are only used by that container.
 
