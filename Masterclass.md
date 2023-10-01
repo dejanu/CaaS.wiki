@@ -8,6 +8,9 @@
 
 ## Understand containers:
 
+* `chroot` = **system call** was introduced during the development of [Version 7 Unix](https://en.wikipedia.org/wiki/Version_7_Unix) in 1979. chroot command changes the apparent root directory of the current process as well as its child processes, e.g. [here]
+(https://www.youtube.com/watch?v=ITgWN0oGlzk)
+
 * Linux Namespaces = Kernel can place specific system resources inside a namespace and ensures that processes that are members of that namespace can see resources like _files, Process Id list, network interfaces, mount points, hostname__ Each container is added to a specific set of namespaces, which are only used by that container.
 
 * Linux Control Groups (cgroups) = limits the amount of resources the process can consume (CPU, memory). Control groups partition sets of processes and their children into groups in order to manage and limit the resources they consume. Control groups place restrictions on the amount of system resources the processes belonging to a specific container might use. This keeps one container from using too many resources on the container host.
