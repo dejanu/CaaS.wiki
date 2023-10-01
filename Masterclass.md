@@ -2,6 +2,8 @@
 
 * Containers are the third computing model, after bare metal and virtual machines - and containers are here to stay. Unlike a VM, which provides hardware virtualization, a container provides operating-system-level virtualization by abstracting the "user space," not the entire operating system. The operating system-level architecture is being shared across containers. It's what makes containers so lightweight.
 
+* Containers have become the de facto **compute units** of modern cloud-native applications.
+
 ## Understand containers:
 
 * Linux Namespaces = Kernel can place specific system resources inside a namespace and ensures that processes that are members of that namespace can see resources like _files, Process Id list, network interfaces, mount points, hostname__ Each container is added to a specific set of namespaces, which are only used by that container.
