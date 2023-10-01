@@ -6,9 +6,11 @@
 
 * Containers are often referred to as “lightweight” because they share the machine’s OS kernel 
 
-## Understand containers:
+## Containers history:
 
 * `chroot` = **system call** was introduced during the development of [Version 7 Unix](https://en.wikipedia.org/wiki/Version_7_Unix) in 1979. chroot command changes the apparent root directory of the current process as well as its child processes, tutorial [here](https://www.youtube.com/watch?v=ITgWN0oGlzk)
+
+* [VServer](http://linux-vserver.org/Welcome_to_Linux-VServer.org) = separate the user-space environment into distinct units (Virtual Private Servers) in such a way that each VPS looks and feels like a real server to the processes contained within, as they run on the same kernel.
 
 * Linux Namespaces = Kernel can place specific system resources inside a namespace and ensures that processes that are members of that namespace can see resources like _files, Process Id list, network interfaces, mount points, hostname__ Each container is added to a specific set of namespaces, which are only used by that container.
 
