@@ -4,6 +4,8 @@
 
 * Containers have become the de facto **compute units** of modern cloud-native applications.
 
+* Containers are often referred to as “lightweight” because they share the machine’s OS kernel 
+
 ## Understand containers:
 
 * Linux Namespaces = Kernel can place specific system resources inside a namespace and ensures that processes that are members of that namespace can see resources like _files, Process Id list, network interfaces, mount points, hostname__ Each container is added to a specific set of namespaces, which are only used by that container.
