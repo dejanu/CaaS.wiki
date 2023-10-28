@@ -38,7 +38,7 @@
 # Kubernetes
 
 * K8s is a fully API-drive system, and everything is centered around API calls to **operators**.
-* Orchestration is managed through a series of CONTROLLERS **Watch-Loops**, thick interrogate K8S API.
+* Orchestration is managed through a series of CONTROLLERS **Watch-Loops**, that interrogate K8S API.
 
 > Controller: generic watch loop (running as a thread of the kube-controller-manager) that interrogates Kubernetes API
 > Operator: custom Controller
@@ -47,6 +47,9 @@ _"A service is an operator ( running inside the kube-controller-manager) that li
 ```bash
 Workload          | The atomic unit of "work" scheduled by a CO. This MAY be a container or a collection of containers. 
 ```
+
+* It's rather essential to master [Kubernetes lingo](https://blog.stackademic.com/kubernetes-jargon-e1f30b26f2c) and have a good foundation concerning k8s [glossary of terms](https://kubernetes.io/docs/reference/glossary/?fundamental=true) before deep diving
+
 ## Request flow:
 
 > Each request to the API Server goes through 3 stages:
