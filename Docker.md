@@ -6,7 +6,7 @@
   - A registry instance may contain several repositories
   - A registry is a storage and content delivery system, holding named Docker images, available in different tagged versions. 
 ``` 
-  - E.g.: [DockerHub](https://hub.docker.com/) is a hosted Registry. Documentation concerning deploying a registry [here](https://docs.docker.com/registry/deploying/)
+  - A [registry](https://docs.docker.com/registry/) e.g. [Dockerhub](https://hub.docker.com/) is a storage and content delivery system, holding named Docker images, available in different tagged versions. Docs concerning spinning up a registry [here](https://distribution.github.io/distribution/)
 
 ## Architecture
 
