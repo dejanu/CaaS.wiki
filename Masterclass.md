@@ -4,15 +4,24 @@
 
 * Containers have become the de facto **compute units** of modern cloud-native applications.
 
-* Containers are often referred to as “lightweight” because they share the machine’s OS kernel 
+* Containers are often referred to as “lightweight” because they share the machine’s OS kernel
 
-## Containers history:
+## Containers events and history:
+
+* 2015: Docker donated its core container runtime engine [runC](https://github.com/opencontainers/runc) to [OCI](https://opencontainers.org/about/overview/) as a reference implementation
+
+* 2017: Docker donated its core container runtime containerd to CNCF
+
+* From container to pod — [demystifying container runtimes](https://medium.com/faun/from-container-to-pod-demystifying-container-runtimes-a3fd03ee0601)
+
+
+## Containers 101:
 
 * `chroot` = **system call** was introduced during the development of [Version 7 Unix](https://en.wikipedia.org/wiki/Version_7_Unix) in 1979. chroot command changes the apparent root directory of the current process as well as its child processes, tutorial [here](https://www.youtube.com/watch?v=ITgWN0oGlzk)
 
 * [VServer](http://linux-vserver.org/Welcome_to_Linux-VServer.org) = separate the user-space environment into distinct units (Virtual Private Servers) in such a way that each VPS looks and feels like a real server to the processes contained within, as they run on the same kernel.
 
-* Linux Namespaces = Kernel can place specific system resources inside a namespace and ensures that processes that are members of that namespace can see resources like: files, Process Id list, network interfaces, mount points, hostname. Each container is added to a specific set of namespaces, which are only used by that container.
+* Linux Namespaces = Kernel can place specific system resources inside a namespace and ensures that processes that are members of that namespace can see resources like files, Process Id list, network interfaces, mount points, and hostname. Each container is added to a specific set of namespaces, which are only used by that container.
 
 * Linux Control Groups ([cgroups](https://man7.org/linux/man-pages/man7/cgroups.7.html)) = limits the amount of resources the process can consume (CPU, memory). Control groups partition sets of processes and their children into groups in order to manage and limit the resources they consume. Control groups place restrictions on the amount of system resources the processes belonging to a specific container might use. This keeps one container from using too many resources on the container host.
 
@@ -21,9 +30,12 @@
 * SELinux = mandatory access control system that is used to protect containers from each other and to protect the container host from its own running containers. Standard SELinux type enforcement is used to protect the host system from running containers. Container processes run as a confined SELinux type that has limited access to host system resources. In addition, sVirt uses SELinux Multi-Category Security (MCS) to protect containers from each other. Each container's processes are placed in a unique category to isolate them from each other. 
  
 * Container runtime = SW that manages images and executes containers on a node (e.g.: `runC`, `containerd` - used by docker, `rkt`, `CRI-O`)
+As a matter of fact, Kubernetes doesn't know how to run containers it relies on the container runtime for running and managing containers on a host system
+
+* As a matter of fact, Kubernetes doesn't know how to run containers it relies on the container runtime for running and managing containers on a host system
 
 * **The container uses its own PID Linux namespace and has a completely isolated process tree from the host OS and its own filesystem**   
-`ps aux` from host shows only the container process and 'ps aux' from the container shows all the processes running inside the container if you want to see the processes running inside the container:`docker container top CONTAINER [ps OPTIONS]`
+`ps aux` from the host shows only the container process and 'ps aux' from the container shows all the processes running inside the container if you want to see the processes running inside the container:`docker container top CONTAINER [ps OPTIONS]`
 
 *LXC* (LinuX Containers) = is an SW virtualization at OS system-level method for running multiple isolated Linux containers.  
 *LXD* (system daemon written in GO) provides a REST-like CLI for users to control LXC containers. LXD needs LXC
