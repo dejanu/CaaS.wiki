@@ -51,18 +51,13 @@ As a matter of fact, Kubernetes doesn't know how to run containers it relies on 
 
 # Kubernetes
 
-## Why do we need a distributed tech stack and architecture?
-
-We work in distributed teams/projects, We even distribute compute resources therefore We have distributed systems => distributed architectures
-Introducing microservices...Independent and self-contained services decoupled from each other
-
 * K8s is a fully API-drive system, and everything is centered around API calls to **operators**.
 * Orchestration is managed through a series of CONTROLLERS **Watch-Loops**, that interrogate K8S API.
 
 > Controller: generic watch loop (running as a thread of the kube-controller-manager) that interrogates Kubernetes API
 > Operator: custom Controller
 
-_"A service is an operator ( running inside the kube-controller-manager) that listens to the endpoint operator to provide a persistent IP for Pods. Pods have ephemeral IP addresses chosen from a pool."_
+"A service is an operator ( running inside the kube-controller-manager) that listens to the endpoint operator to provide a persistent IP for Pods. Pods have ephemeral IP addresses chosen from a pool."_
 ```bash
 Workload          | The atomic unit of "work" scheduled by a CO. This MAY be a container or a collection of containers. 
 ```
@@ -116,6 +111,9 @@ helm install
 kubectl apply
 docker stack deploy
 ```
+## Why do we need a distributed tech stack and architecture?
+
+We work in distributed teams/projects, We even distribute compute resources therefore We have distributed systems/distributed architectures. Introducing microservices...Independent and self-contained services decoupled from each other
 
 
 
