@@ -1,10 +1,12 @@
 # Containers
 
+Containers have become the de facto **compute units** of modern cloud-native applications
+
 * Containers are the third computing model, after bare metal and virtual machines - and containers are here to stay. Unlike a VM, which provides hardware virtualization, a container provides operating-system-level virtualization by abstracting the "user space," not the entire operating system. The operating system-level architecture is being shared across containers. It's what makes containers so lightweight.
 
-* Containers have become the de facto **compute units** of modern cloud-native applications.
+* Containers are often referred to as “lightweight” because they share the machine’s OS kernel. Containers are unix processes, not lightweight VMs, a container provides operating-system-level virtualization by abstracting the "user space"
 
-* Containers are often referred to as “lightweight” because they share the machine’s OS kernel
+* We don't put ssh, curl, wget into containers we just put the app and its dependencies
 
 ## Containers events and history:
 
@@ -49,6 +51,11 @@ As a matter of fact, Kubernetes doesn't know how to run containers it relies on 
 
 # Kubernetes
 
+## Why do we need a distributed tech stack and architecture?
+
+We work in distributed teams/projects, We even distribute compute resources therefore We have distributed systems => distributed architectures
+Introducing microservices...Independent and self-contained services decoupled from each other
+
 * K8s is a fully API-drive system, and everything is centered around API calls to **operators**.
 * Orchestration is managed through a series of CONTROLLERS **Watch-Loops**, that interrogate K8S API.
 
@@ -87,6 +94,28 @@ We provide an object definition via `.yml` which is converted by `kubectl` in a 
 - Weave
 - Calico
 - Cilium (eBPF)
+
+# Current state
+
+**What is an app?**
+
+- a binary in a VM
+- a binary in a container
+- a POD in K8S
+- multiple containers orchestrated by K8s
+- a hosted DB and some lambdas (Serverless)
+
+Apps are very specific to people and to organizations. No two apps are the same therefore no two deployments are the same.
+
+* Usually, when deploying an application, you're gonna need more than one tool, a proper version for each tool, updated documentation, and not least of all proper coordination in terms of workflow.
+
+```bash
+apt install
+terraform apply
+helm install
+kubectl apply
+docker stack deploy
+```
 
 
 
