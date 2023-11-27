@@ -1,12 +1,12 @@
 # Containers
 
-Containers have become the de facto **compute units** of modern cloud-native applications
+Containers have become the de facto **compute units** of modern cloud-native applications.
 
 * Containers are the third computing model, after bare metal and virtual machines - and containers are here to stay. Unlike a VM, which provides hardware virtualization, a container provides operating-system-level virtualization by abstracting the "user space," not the entire operating system. The operating system-level architecture is being shared across containers. It's what makes containers so lightweight.
 
 * Containers are often referred to as “lightweight” because they share the machine’s OS kernel. Containers are unix processes, not lightweight VMs, a container provides operating-system-level virtualization by abstracting the "user space"
 
-* We don't put ssh, curl, wget into containers we just put the app and its dependencies
+* We don't put `ssh, curl, wget` into containers we just put the app and its dependencies
 
 ## Containers events and history:
 
