@@ -32,9 +32,8 @@ Containers have become the de facto **compute units** of modern cloud-native app
 * SELinux = mandatory access control system that is used to protect containers from each other and to protect the container host from its own running containers. Standard SELinux type enforcement is used to protect the host system from running containers. Container processes run as a confined SELinux type that has limited access to host system resources. In addition, sVirt uses SELinux Multi-Category Security (MCS) to protect containers from each other. Each container's processes are placed in a unique category to isolate them from each other. 
  
 * Container runtime = SW that manages images and executes containers on a node (e.g.: `runC`, `containerd` - used by docker, `rkt`, `CRI-O`)
-As a matter of fact, Kubernetes doesn't know how to run containers it relies on the container runtime for running and managing containers on a host system
 
-* As a matter of fact, Kubernetes doesn't know how to run containers it relies on the container runtime for running and managing containers on a host system
+* As a matter of fact, Kubernetes doesn't know how to run containers it relies on the container runtime for running and managing containers on a host system...A container runtime is a program that takes a container image and runs the application found inside
 
 * **The container uses its own PID Linux namespace and has a completely isolated process tree from the host OS and its own filesystem**   
 `ps aux` from the host shows only the container process and 'ps aux' from the container shows all the processes running inside the container if you want to see the processes running inside the container:`docker container top CONTAINER [ps OPTIONS]`
