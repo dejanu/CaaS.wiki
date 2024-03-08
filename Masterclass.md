@@ -74,7 +74,14 @@ Workload          | The atomic unit of "work" scheduled by a CO. This MAY be a c
 We provide an object definition via `.yml` which is converted by `kubectl` in a JSON payload and sent to the API server. We declare the K8S desired state using `SPEC` field and the K8S system manages the `STATUS` field for objects, at any point in time the K8S Control Plane tries to match the object's desired state with the actual state (SPEC == STATUS field)
 
 ### Cluster managers: 
-- Docker Swarm, 
+- Docker Swarm
+```bash
+# docker service is used when managing individual services on a docker swarm cluster
+# Stack defines a group of heterogeneous services
+docker stack ls
+docker stack service <stack_name>
+docker service ps <service_name>
+```
 - Apache Mesos (Marathon is the framework that lets you orchestrate containers)
 - Nomad (from HashiCorps)
 - Rancher
