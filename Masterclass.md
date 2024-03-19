@@ -6,7 +6,7 @@ Containers have become the de facto **compute units** of modern cloud-native app
 
 * Containers are often referred to as “lightweight” because they share the machine’s OS kernel. Containers are unix processes, not lightweight VMs, a container provides operating-system-level virtualization by abstracting the "user space"
 
-* We don't put `ssh, curl, wget` into containers we just put the app and its dependencies
+* We don't put `ssh, curl, wget` into containers we just put the app and its dependencies.
 
 ## Containers events and history:
 
@@ -18,6 +18,7 @@ Containers have become the de facto **compute units** of modern cloud-native app
 
 
 ## Containers 101:
+* Historically, the first containers just provided isolation of the root file system (via chroot), with FreeBSD jails extending this to additional namespaces such as process IDs.
 
 * `chroot` = **system call** was introduced during the development of [Version 7 Unix](https://en.wikipedia.org/wiki/Version_7_Unix) in 1979. chroot command changes the apparent root directory of the current process as well as its child processes, tutorial [here](https://www.youtube.com/watch?v=ITgWN0oGlzk)
 
@@ -106,7 +107,7 @@ docker service ps <service_name>
 - multiple containers orchestrated by K8s
 - a hosted DB and some lambdas (Serverless)
 
-Apps are very specific to people and to organizations. No two apps are the same therefore no two deployments are the same.
+Apps are very specific to people and organizations. No two apps are the same therefore no two deployments are the same.
 
 * Usually, when deploying an application, you're gonna need more than one tool, a proper version for each tool, updated documentation, and not least of all proper coordination in terms of workflow.
 
