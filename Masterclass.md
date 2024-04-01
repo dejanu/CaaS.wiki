@@ -14,7 +14,7 @@ Containers have become the de facto **compute units** of modern cloud-native app
 
 * 2017: Docker [donated](https://thenewstack.io/docker-donate-container-runtime-containerd-cloud-native-computing-foundation/) its core container runtime [containerd](https://containerd.io/) to CNCF
 
-* From container to pod — [demystifying container runtimes](https://medium.com/faun/from-container-to-pod-demystifying-container-runtimes-a3fd03ee0601)
+* From container to pod — [demystifying container runtimes](https://medium.com/faun/from-container-to-pod-demystifying-container-runtimes-a3fd03ee0601), also nice history of containerd [here](https://www.docker.com/blog/containerd-vs-docker/)
 
 
 ## Containers 101:
